@@ -1,0 +1,110 @@
+{
+  "instance_name": "medium",
+  "method": "MILP_CBC",
+  "status": "Optimal",
+  "workstations_used": 14,
+  "objective_value": 14.0,
+  "runtime_seconds": 19.9546,
+  "best_bound": null,
+  "mip_gap_percent": 0.0,
+  "mip_gap_note": "Optimal solution proven by CBC.",
+  "num_variables": 1640,
+  "num_constraints": 3207,
+  "cycle_time": 180,
+  "assignment": {
+    "2": [
+      5,
+      10
+    ],
+    "3": [
+      4,
+      6,
+      7,
+      9
+    ],
+    "5": [
+      13,
+      30
+    ],
+    "8": [
+      3,
+      18
+    ],
+    "11": [
+      12,
+      14
+    ],
+    "12": [
+      8,
+      17,
+      26,
+      29
+    ],
+    "13": [
+      15,
+      36
+    ],
+    "14": [
+      2,
+      39
+    ],
+    "15": [
+      1,
+      11,
+      28
+    ],
+    "20": [
+      27,
+      34
+    ],
+    "21": [
+      16,
+      19,
+      24
+    ],
+    "24": [
+      20,
+      21,
+      25,
+      32
+    ],
+    "30": [
+      22,
+      23,
+      31,
+      38,
+      40
+    ],
+    "34": [
+      33,
+      35,
+      37
+    ]
+  },
+  "workload_per_station": {
+    "2": 160.16,
+    "3": 172.5,
+    "5": 174.63,
+    "8": 135.7,
+    "11": 179.07999999999998,
+    "12": 152.14,
+    "13": 128.99,
+    "14": 177.95999999999998,
+    "15": 140.36,
+    "20": 173.52,
+    "21": 157.5,
+    "24": 162.87,
+    "30": 145.73,
+    "34": 133.39
+  },
+  "warm_start_requested": false,
+  "warm_start_used": false,
+  "warm_start_source": null,
+  "warm_start_feasible": false,
+  "warm_start_workstations": null,
+  "warm_start_raw_task_count": 0,
+  "warm_start_coerced_task_count": 0,
+  "warm_start_unknown_task_ids": [],
+  "warm_start_violations": [],
+  "warm_start_note": "No feasible warm start was passed to CBC."
+}

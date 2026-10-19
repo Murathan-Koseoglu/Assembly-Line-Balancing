@@ -1,0 +1,19 @@
+﻿{
+  "instance_name": "large",
+  "experiment_label": "8h_runtime_comparison",
+  "status": "Time Limit",
+  "solver_status_raw": "Stopped on time limit",
+  "proven_optimal_stations": null,
+  "workstations_used": 21,
+  "objective_value": 21.0,
+  "lower_bound": 19.927278,
+  "mip_gap_percent": 5.1,
+  "mip_gap_note": "Recovered from CBC console log. CBC reported objective 21, lower bound 19.927278, and gap 0.05 after stopping on time limit.",
+  "runtime_seconds": 28817.20,
+  "cpu_seconds": 28817.37,
+  "time_limit_seconds": 28800,
+  "enumerated_nodes": 749562,
+  "total_iterations": 115844058,
+  "source_log": "logs_8h/large_8h_console.log",
+  "recovery_note": "The solver finished the 8-hour run and stopped on time limit, but Python crashed while printing Unicode box-drawing characters after solve. The normal 600-second Results/solver_large.json was restored by the safe runner."
+}

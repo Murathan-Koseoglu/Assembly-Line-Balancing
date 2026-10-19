@@ -1,0 +1,847 @@
+{
+  "instance_name": "medium",
+  "cycle_time": 180,
+  "max_ergonomic_load": 12,
+  "max_tasks_per_station": 8,
+  "num_tasks": 40,
+  "tasks": [
+    {
+      "task_id": 1,
+      "task_name": "Photograph finished board",
+      "duration_sec": 30.0,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 28,
+      "weighted_duration_sec": 30.0
+    },
+    {
+      "task_id": 2,
+      "task_name": "Inspect PCB for warping",
+      "duration_sec": 55.61,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 2,
+      "duration_sec_original": 50,
+      "weighted_duration_sec": 55.61
+    },
+    {
+      "task_id": 3,
+      "task_name": "Visual inspection B",
+      "duration_sec": 33.37,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 2,
+      "duration_sec_original": 30,
+      "weighted_duration_sec": 33.37
+    },
+    {
+      "task_id": 4,
+      "task_name": "Screw assembly A",
+      "duration_sec": 45.0,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 42,
+      "weighted_duration_sec": 45.0
+    },
+    {
+      "task_id": 5,
+      "task_name": "Visual inspection A",
+      "duration_sec": 104.55,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 94,
+      "weighted_duration_sec": 104.55
+    },
+    {
+      "task_id": 6,
+      "task_name": "Attach back cover",
+      "duration_sec": 53.57,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 50,
+      "weighted_duration_sec": 53.57
+    },
+    {
+      "task_id": 7,
+      "task_name": "Torque check on screws",
+      "duration_sec": 53.57,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 50,
+      "weighted_duration_sec": 53.57
+    },
+    {
+      "task_id": 8,
+      "task_name": "Transfer to dispatch area",
+      "duration_sec": 51.43,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 48,
+      "weighted_duration_sec": 51.43
+    },
+    {
+      "task_id": 9,
+      "task_name": "Apply barcode label",
+      "duration_sec": 20.36,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 19,
+      "weighted_duration_sec": 20.36
+    },
+    {
+      "task_id": 10,
+      "task_name": "Calibrate sensors",
+      "duration_sec": 55.61,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 50,
+      "weighted_duration_sec": 55.61
+    },
+    {
+      "task_id": 11,
+      "task_name": "Check component polarity",
+      "duration_sec": 51.43,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 48,
+      "weighted_duration_sec": 51.43
+    },
+    {
+      "task_id": 12,
+      "task_name": "Check voltage levels",
+      "duration_sec": 102.33,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 92,
+      "weighted_duration_sec": 102.33
+    },
+    {
+      "task_id": 13,
+      "task_name": "Signal integrity test",
+      "duration_sec": 48.94,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 2,
+      "duration_sec_original": 44,
+      "weighted_duration_sec": 48.94
+    },
+    {
+      "task_id": 14,
+      "task_name": "Voltage stress test",
+      "duration_sec": 76.75,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 69,
+      "weighted_duration_sec": 76.75
+    },
+    {
+      "task_id": 15,
+      "task_name": "Manual solder joint A",
+      "duration_sec": 29.77,
+      "equipment_type": "A",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 27,
+      "weighted_duration_sec": 29.77
+    },
+    {
+      "task_id": 16,
+      "task_name": "Place USB connector",
+      "duration_sec": 49.29,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 46,
+      "weighted_duration_sec": 49.29
+    },
+    {
+      "task_id": 17,
+      "task_name": "Attach front panel",
+      "duration_sec": 16.07,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 15,
+      "weighted_duration_sec": 16.07
+    },
+    {
+      "task_id": 18,
+      "task_name": "Moisture sensitivity check",
+      "duration_sec": 102.33,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 92,
+      "weighted_duration_sec": 102.33
+    },
+    {
+      "task_id": 19,
+      "task_name": "Place capacitor row A",
+      "duration_sec": 62.14,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 58,
+      "weighted_duration_sec": 62.14
+    },
+    {
+      "task_id": 20,
+      "task_name": "Load to pallet",
+      "duration_sec": 63.22,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 59,
+      "weighted_duration_sec": 63.22
+    },
+    {
+      "task_id": 21,
+      "task_name": "Place resistor bank A",
+      "duration_sec": 19.29,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 18,
+      "weighted_duration_sec": 19.29
+    },
+    {
+      "task_id": 22,
+      "task_name": "Place power connector",
+      "duration_sec": 42.86,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 40,
+      "weighted_duration_sec": 42.86
+    },
+    {
+      "task_id": 23,
+      "task_name": "Place HDMI connector",
+      "duration_sec": 21.43,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 20,
+      "weighted_duration_sec": 21.43
+    },
+    {
+      "task_id": 24,
+      "task_name": "Seal box",
+      "duration_sec": 46.07,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 43,
+      "weighted_duration_sec": 46.07
+    },
+    {
+      "task_id": 25,
+      "task_name": "Place cooling fan",
+      "duration_sec": 39.64,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 37,
+      "weighted_duration_sec": 39.64
+    },
+    {
+      "task_id": 26,
+      "task_name": "Final weight check",
+      "duration_sec": 47.14,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 44,
+      "weighted_duration_sec": 47.14
+    },
+    {
+      "task_id": 27,
+      "task_name": "Measure board resistance",
+      "duration_sec": 131.25,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 118,
+      "weighted_duration_sec": 131.25
+    },
+    {
+      "task_id": 28,
+      "task_name": "Package board in antistatic bag",
+      "duration_sec": 58.93,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 55,
+      "weighted_duration_sec": 58.93
+    },
+    {
+      "task_id": 29,
+      "task_name": "Place resistor bank B",
+      "duration_sec": 37.5,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 35,
+      "weighted_duration_sec": 37.5
+    },
+    {
+      "task_id": 30,
+      "task_name": "Temperature stress test",
+      "duration_sec": 125.69,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 2,
+      "duration_sec_original": 113,
+      "weighted_duration_sec": 125.69
+    },
+    {
+      "task_id": 31,
+      "task_name": "Quality sign-off",
+      "duration_sec": 40.72,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 38,
+      "weighted_duration_sec": 40.72
+    },
+    {
+      "task_id": 32,
+      "task_name": "Attach warranty card",
+      "duration_sec": 40.72,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 38,
+      "weighted_duration_sec": 40.72
+    },
+    {
+      "task_id": 33,
+      "task_name": "Apply thermal paste",
+      "duration_sec": 56.22,
+      "equipment_type": "A",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 51,
+      "weighted_duration_sec": 56.22
+    },
+    {
+      "task_id": 34,
+      "task_name": "Burn-in test",
+      "duration_sec": 42.27,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 2,
+      "duration_sec_original": 38,
+      "weighted_duration_sec": 42.27
+    },
+    {
+      "task_id": 35,
+      "task_name": "Manual solder joint C",
+      "duration_sec": 24.25,
+      "equipment_type": "A",
+      "skill_required": 1,
+      "ergonomic_load": 4,
+      "duration_sec_original": 22,
+      "weighted_duration_sec": 24.25
+    },
+    {
+      "task_id": 36,
+      "task_name": "Apply solder paste",
+      "duration_sec": 99.22,
+      "equipment_type": "A",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 90,
+      "weighted_duration_sec": 99.22
+    },
+    {
+      "task_id": 37,
+      "task_name": "X-ray solder joint inspection",
+      "duration_sec": 52.92,
+      "equipment_type": "A",
+      "skill_required": 1,
+      "ergonomic_load": 2,
+      "duration_sec_original": 48,
+      "weighted_duration_sec": 52.92
+    },
+    {
+      "task_id": 38,
+      "task_name": "ESD protection check",
+      "duration_sec": 15.0,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 3,
+      "duration_sec_original": 14,
+      "weighted_duration_sec": 15.0
+    },
+    {
+      "task_id": 39,
+      "task_name": "Functional test B",
+      "duration_sec": 122.35,
+      "equipment_type": "B",
+      "skill_required": 2,
+      "ergonomic_load": 1,
+      "duration_sec_original": 110,
+      "weighted_duration_sec": 122.35
+    },
+    {
+      "task_id": 40,
+      "task_name": "Wrap pallet",
+      "duration_sec": 25.72,
+      "equipment_type": "C",
+      "skill_required": 1,
+      "ergonomic_load": 1,
+      "duration_sec_original": 24,
+      "weighted_duration_sec": 25.72
+    }
+  ],
+  "precedence": [
+    {
+      "predecessor_id": 1,
+      "successor_id": 16
+    },
+    {
+      "predecessor_id": 2,
+      "successor_id": 19
+    },
+    {
+      "predecessor_id": 3,
+      "successor_id": 15
+    },
+    {
+      "predecessor_id": 4,
+      "successor_id": 14
+    },
+    {
+      "predecessor_id": 4,
+      "successor_id": 19
+    },
+    {
+      "predecessor_id": 5,
+      "successor_id": 20
+    },
+    {
+      "predecessor_id": 6,
+      "successor_id": 14
+    },
+    {
+      "predecessor_id": 6,
+      "successor_id": 18
+    },
+    {
+      "predecessor_id": 7,
+      "successor_id": 14
+    },
+    {
+      "predecessor_id": 7,
+      "successor_id": 12
+    },
+    {
+      "predecessor_id": 8,
+      "successor_id": 17
+    },
+    {
+      "predecessor_id": 9,
+      "successor_id": 17
+    },
+    {
+      "predecessor_id": 9,
+      "successor_id": 20
+    },
+    {
+      "predecessor_id": 10,
+      "successor_id": 11
+    },
+    {
+      "predecessor_id": 10,
+      "successor_id": 12
+    },
+    {
+      "predecessor_id": 11,
+      "successor_id": 27
+    },
+    {
+      "predecessor_id": 12,
+      "successor_id": 22
+    },
+    {
+      "predecessor_id": 12,
+      "successor_id": 24
+    },
+    {
+      "predecessor_id": 13,
+      "successor_id": 24
+    },
+    {
+      "predecessor_id": 14,
+      "successor_id": 23
+    },
+    {
+      "predecessor_id": 14,
+      "successor_id": 27
+    },
+    {
+      "predecessor_id": 15,
+      "successor_id": 25
+    },
+    {
+      "predecessor_id": 16,
+      "successor_id": 24
+    },
+    {
+      "predecessor_id": 16,
+      "successor_id": 22
+    },
+    {
+      "predecessor_id": 17,
+      "successor_id": 29
+    },
+    {
+      "predecessor_id": 17,
+      "successor_id": 22
+    },
+    {
+      "predecessor_id": 18,
+      "successor_id": 29
+    },
+    {
+      "predecessor_id": 19,
+      "successor_id": 22
+    },
+    {
+      "predecessor_id": 20,
+      "successor_id": 23
+    },
+    {
+      "predecessor_id": 21,
+      "successor_id": 38
+    },
+    {
+      "predecessor_id": 21,
+      "successor_id": 40
+    },
+    {
+      "predecessor_id": 22,
+      "successor_id": 37
+    },
+    {
+      "predecessor_id": 23,
+      "successor_id": 33
+    },
+    {
+      "predecessor_id": 24,
+      "successor_id": 31
+    },
+    {
+      "predecessor_id": 24,
+      "successor_id": 37
+    },
+    {
+      "predecessor_id": 25,
+      "successor_id": 38
+    },
+    {
+      "predecessor_id": 25,
+      "successor_id": 35
+    },
+    {
+      "predecessor_id": 26,
+      "successor_id": 39
+    },
+    {
+      "predecessor_id": 26,
+      "successor_id": 38
+    },
+    {
+      "predecessor_id": 27,
+      "successor_id": 34
+    },
+    {
+      "predecessor_id": 28,
+      "successor_id": 34
+    },
+    {
+      "predecessor_id": 28,
+      "successor_id": 31
+    },
+    {
+      "predecessor_id": 29,
+      "successor_id": 36
+    },
+    {
+      "predecessor_id": 30,
+      "successor_id": 31
+    },
+    {
+      "predecessor_id": 29,
+      "successor_id": 39
+    },
+    {
+      "predecessor_id": 9,
+      "successor_id": 12
+    },
+    {
+      "predecessor_id": 27,
+      "successor_id": 32
+    },
+    {
+      "predecessor_id": 30,
+      "successor_id": 40
+    }
+  ],
+  "workstations": [
+    {
+      "station_id": 1,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 2,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 3,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 4,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 5,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 6,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 7,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 8,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 9,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 10,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 11,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 12,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 13,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 14,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 15,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 16,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 17,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 18,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 19,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 20,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 21,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 22,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 23,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 24,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 25,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 26,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 27,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 28,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 29,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 30,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 31,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 32,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 33,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 34,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 35,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 36,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 37,
+      "equipment_type": "A"
+    },
+    {
+      "station_id": 38,
+      "equipment_type": "B"
+    },
+    {
+      "station_id": 39,
+      "equipment_type": "C"
+    },
+    {
+      "station_id": 40,
+      "equipment_type": "A"
+    }
+  ],
+  "products": [
+    {
+      "code": "PCB-STD",
+      "name": "Standard Industrial",
+      "mult_A": 1.0,
+      "mult_B": 1.0,
+      "mult_C": 1.0,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-HPW",
+      "name": "High-Power Variant",
+      "mult_A": 1.2835,
+      "mult_B": 1.1236,
+      "mult_C": 1.0677,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-CMP",
+      "name": "Compact Variant",
+      "mult_A": 0.8838,
+      "mult_B": 0.9087,
+      "mult_C": 0.8633,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-IO",
+      "name": "Extended I/O",
+      "mult_A": 1.053,
+      "mult_B": 1.0219,
+      "mult_C": 1.2758,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-HTP",
+      "name": "High-Temperature",
+      "mult_A": 1.1027,
+      "mult_B": 1.2798,
+      "mult_C": 1.115,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-LOW",
+      "name": "Low-Cost Variant",
+      "mult_A": 0.9545,
+      "mult_B": 0.6831,
+      "mult_C": 0.9089,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-MAR",
+      "name": "Marine-Grade",
+      "mult_A": 1.4619,
+      "mult_B": 1.1006,
+      "mult_C": 1.0806,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-AER",
+      "name": "Aerospace-Certified",
+      "mult_A": 1.1198,
+      "mult_B": 1.4681,
+      "mult_C": 1.1733,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-MED",
+      "name": "Medical-Grade",
+      "mult_A": 1.1457,
+      "mult_B": 1.3673,
+      "mult_C": 1.1093,
+      "demand_fraction_longterm": 0.1
+    },
+    {
+      "code": "PCB-OEM",
+      "name": "Custom OEM",
+      "mult_A": 1.0193,
+      "mult_B": 1.1695,
+      "mult_C": 1.1207,
+      "demand_fraction_longterm": 0.1
+    }
+  ]
+}

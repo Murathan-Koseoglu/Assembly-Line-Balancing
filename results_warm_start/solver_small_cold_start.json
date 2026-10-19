@@ -1,0 +1,72 @@
+{
+  "instance_name": "small",
+  "method": "MILP_CBC",
+  "status": "Optimal",
+  "workstations_used": 8,
+  "objective_value": 8.0,
+  "runtime_seconds": 1.4388,
+  "best_bound": null,
+  "mip_gap_percent": 0.0,
+  "mip_gap_note": "Optimal solution proven by CBC.",
+  "num_variables": 420,
+  "num_constraints": 837,
+  "cycle_time": 180,
+  "assignment": {
+    "3": [
+      3,
+      4,
+      20
+    ],
+    "6": [
+      2,
+      8,
+      11,
+      12,
+      16
+    ],
+    "8": [
+      6
+    ],
+    "11": [
+      5,
+      14
+    ],
+    "13": [
+      1,
+      7,
+      19
+    ],
+    "14": [
+      17
+    ],
+    "18": [
+      9,
+      10,
+      13,
+      15
+    ],
+    "20": [
+      18
+    ]
+  },
+  "workload_per_station": {
+    "3": 155.35,
+    "6": 173.57,
+    "8": 116.79,
+    "11": 147.93,
+    "13": 146.63,
+    "14": 97.88,
+    "18": 141.44,
+    "20": 86.76
+  },
+  "warm_start_requested": false,
+  "warm_start_used": false,
+  "warm_start_source": null,
+  "warm_start_feasible": false,
+  "warm_start_workstations": null,
+  "warm_start_raw_task_count": 0,
+  "warm_start_coerced_task_count": 0,
+  "warm_start_unknown_task_ids": [],
+  "warm_start_violations": [],
+  "warm_start_note": "No feasible warm start was passed to CBC."
+}

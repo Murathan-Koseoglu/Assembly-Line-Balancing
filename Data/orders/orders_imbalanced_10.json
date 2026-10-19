@@ -1,0 +1,40 @@
+{
+  "scenario": "imbalanced",
+  "total_orders": 10,
+  "demand_fractions": {
+    "PCB-STD": 0.0,
+    "PCB-HPW": 0.1,
+    "PCB-CMP": 0.0,
+    "PCB-IO": 0.1,
+    "PCB-HTP": 0.1,
+    "PCB-LOW": 0.1,
+    "PCB-MAR": 0.1,
+    "PCB-AER": 0.3,
+    "PCB-MED": 0.1,
+    "PCB-OEM": 0.1
+  },
+  "demand": {
+    "PCB-STD": 0,
+    "PCB-HPW": 1,
+    "PCB-CMP": 0,
+    "PCB-IO": 1,
+    "PCB-HTP": 1,
+    "PCB-LOW": 1,
+    "PCB-MAR": 1,
+    "PCB-AER": 3,
+    "PCB-MED": 1,
+    "PCB-OEM": 1
+  },
+  "naive_order_list": [
+    "PCB-HPW",
+    "PCB-IO",
+    "PCB-HTP",
+    "PCB-LOW",
+    "PCB-MAR",
+    "PCB-AER",
+    "PCB-AER",
+    "PCB-AER",
+    "PCB-MED",
+    "PCB-OEM"
+  ]
+}

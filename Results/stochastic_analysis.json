@@ -1,0 +1,150 @@
+{
+  "analysis_name": "stochastic_processing_time_robustness",
+  "seed": 42,
+  "replications": 2000,
+  "distribution": "lognormal",
+  "cv_by_equipment": {
+    "A": 0.1,
+    "B": 0.12,
+    "C": 0.2
+  },
+  "line": {
+    "instance": "medium",
+    "method": "solver",
+    "solver_status": "Optimal",
+    "stations": 14,
+    "cycle_time_seconds": 180.0
+  },
+  "interpretation_note": "This is a robustness simulation for existing deterministic sequences. It evaluates buffer risk under random task-time variation and does not prove stochastic optimality.",
+  "cases": [
+    {
+      "scenario": "balanced",
+      "order_size": 200,
+      "milp_status": "Time Limit",
+      "selected_method": "GoalChasing_fallback",
+      "gc_fallback_used": true,
+      "optimality_note": "Time-limit case: selected sequence is a feasible incumbent or Goal-Chasing fallback, not a proven optimum.",
+      "methods": {
+        "Naive": {
+          "deterministic_peak_slots": 11.6432,
+          "stochastic_mean_slots": 22.17,
+          "stochastic_std_slots": 9.9102,
+          "stochastic_p50_slots": 19.4284,
+          "stochastic_p95_slots": 41.8043,
+          "stochastic_max_slots": 85.4435,
+          "prob_exceed_deterministic_pct": 93.4,
+          "mean_saving_vs_naive_pct": 0.0,
+          "p95_saving_vs_naive_pct": 0.0
+        },
+        "GoalChasing": {
+          "deterministic_peak_slots": 1.1624,
+          "stochastic_mean_slots": 19.2508,
+          "stochastic_std_slots": 12.6161,
+          "stochastic_p50_slots": 17.7072,
+          "stochastic_p95_slots": 42.0402,
+          "stochastic_max_slots": 85.4435,
+          "prob_exceed_deterministic_pct": 95.15,
+          "mean_saving_vs_naive_pct": 13.1673,
+          "p95_saving_vs_naive_pct": -0.5643
+        },
+        "Selected": {
+          "deterministic_peak_slots": 1.1624,
+          "stochastic_mean_slots": 19.2508,
+          "stochastic_std_slots": 12.6161,
+          "stochastic_p50_slots": 17.7072,
+          "stochastic_p95_slots": 42.0402,
+          "stochastic_max_slots": 85.4435,
+          "prob_exceed_deterministic_pct": 95.15,
+          "mean_saving_vs_naive_pct": 13.1673,
+          "p95_saving_vs_naive_pct": -0.5643
+        }
+      }
+    },
+    {
+      "scenario": "imbalanced",
+      "order_size": 200,
+      "milp_status": "Time Limit",
+      "selected_method": "MILP",
+      "gc_fallback_used": false,
+      "optimality_note": "Time-limit case: selected sequence is a feasible incumbent or Goal-Chasing fallback, not a proven optimum.",
+      "methods": {
+        "Naive": {
+          "deterministic_peak_slots": 24.1686,
+          "stochastic_mean_slots": 38.2233,
+          "stochastic_std_slots": 12.4311,
+          "stochastic_p50_slots": 35.7317,
+          "stochastic_p95_slots": 61.192,
+          "stochastic_max_slots": 97.3402,
+          "prob_exceed_deterministic_pct": 90.35,
+          "mean_saving_vs_naive_pct": 0.0,
+          "p95_saving_vs_naive_pct": 0.0
+        },
+        "GoalChasing": {
+          "deterministic_peak_slots": 17.3518,
+          "stochastic_mean_slots": 36.3254,
+          "stochastic_std_slots": 14.4699,
+          "stochastic_p50_slots": 35.3261,
+          "stochastic_p95_slots": 61.192,
+          "stochastic_max_slots": 97.3402,
+          "prob_exceed_deterministic_pct": 91.55,
+          "mean_saving_vs_naive_pct": 4.9653,
+          "p95_saving_vs_naive_pct": 0.0
+        },
+        "Selected": {
+          "deterministic_peak_slots": 17.3518,
+          "stochastic_mean_slots": 36.4625,
+          "stochastic_std_slots": 14.223,
+          "stochastic_p50_slots": 35.3261,
+          "stochastic_p95_slots": 61.192,
+          "stochastic_max_slots": 97.3402,
+          "prob_exceed_deterministic_pct": 91.55,
+          "mean_saving_vs_naive_pct": 4.6066,
+          "p95_saving_vs_naive_pct": 0.0
+        }
+      }
+    },
+    {
+      "scenario": "stressed",
+      "order_size": 200,
+      "milp_status": "Time Limit",
+      "selected_method": "MILP",
+      "gc_fallback_used": false,
+      "optimality_note": "Time-limit case: selected sequence is a feasible incumbent or Goal-Chasing fallback, not a proven optimum.",
+      "methods": {
+        "Naive": {
+          "deterministic_peak_slots": 6.4038,
+          "stochastic_mean_slots": 20.3462,
+          "stochastic_std_slots": 10.8231,
+          "stochastic_p50_slots": 18.097,
+          "stochastic_p95_slots": 41.6308,
+          "stochastic_max_slots": 79.6206,
+          "prob_exceed_deterministic_pct": 95.45,
+          "mean_saving_vs_naive_pct": 0.0,
+          "p95_saving_vs_naive_pct": 0.0
+        },
+        "GoalChasing": {
+          "deterministic_peak_slots": 0.9193,
+          "stochastic_mean_slots": 18.6779,
+          "stochastic_std_slots": 12.3738,
+          "stochastic_p50_slots": 17.196,
+          "stochastic_p95_slots": 41.6308,
+          "stochastic_max_slots": 79.6206,
+          "prob_exceed_deterministic_pct": 95.2,
+          "mean_saving_vs_naive_pct": 8.1996,
+          "p95_saving_vs_naive_pct": 0.0
+        },
+        "Selected": {
+          "deterministic_peak_slots": 0.6263,
+          "stochastic_mean_slots": 18.634,
+          "stochastic_std_slots": 12.4227,
+          "stochastic_p50_slots": 17.196,
+          "stochastic_p95_slots": 41.6308,
+          "stochastic_max_slots": 79.6206,
+          "prob_exceed_deterministic_pct": 95.95,
+          "mean_saving_vs_naive_pct": 8.4153,
+          "p95_saving_vs_naive_pct": 0.0
+        }
+      }
+    }
+  ]
+}

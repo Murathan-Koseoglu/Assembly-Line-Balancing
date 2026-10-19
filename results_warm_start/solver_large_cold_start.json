@@ -1,0 +1,164 @@
+{
+  "instance_name": "large",
+  "method": "MILP_CBC",
+  "status": "Time Limit",
+  "workstations_used": 22,
+  "objective_value": 22.0,
+  "runtime_seconds": 600.5059,
+  "best_bound": null,
+  "mip_gap_percent": null,
+  "mip_gap_note": "CBC reached the time limit; PuLP did not expose a reliable best bound, so the MIP gap is reported as n/a.",
+  "num_variables": 4970,
+  "num_constraints": 9438,
+  "cycle_time": 180,
+  "assignment": {
+    "3": [
+      1,
+      3,
+      6,
+      16,
+      21,
+      26
+    ],
+    "4": [
+      11,
+      12,
+      22
+    ],
+    "5": [
+      7,
+      46,
+      51
+    ],
+    "6": [
+      4,
+      5,
+      14,
+      34
+    ],
+    "7": [
+      29,
+      38
+    ],
+    "9": [
+      8,
+      9,
+      24,
+      27
+    ],
+    "11": [
+      10,
+      15,
+      33
+    ],
+    "15": [
+      20,
+      23,
+      25,
+      58
+    ],
+    "20": [
+      19,
+      31,
+      53
+    ],
+    "21": [
+      2,
+      42,
+      45,
+      57
+    ],
+    "23": [
+      17,
+      39
+    ],
+    "24": [
+      28,
+      30,
+      32,
+      48,
+      59
+    ],
+    "28": [
+      35,
+      44,
+      56
+    ],
+    "29": [
+      13,
+      36,
+      40
+    ],
+    "31": [
+      18,
+      69
+    ],
+    "35": [
+      49,
+      61
+    ],
+    "36": [
+      43,
+      47,
+      50,
+      60,
+      65
+    ],
+    "38": [
+      41,
+      55
+    ],
+    "43": [
+      64,
+      66
+    ],
+    "53": [
+      37
+    ],
+    "54": [
+      52,
+      54,
+      62
+    ],
+    "60": [
+      63,
+      67,
+      68,
+      70
+    ]
+  },
+  "workload_per_station": {
+    "3": 161.8,
+    "4": 154.33,
+    "5": 174.62,
+    "6": 166.07999999999998,
+    "7": 134.49,
+    "9": 175.72,
+    "11": 152.38,
+    "15": 172.51,
+    "20": 179.07999999999998,
+    "21": 147.86,
+    "23": 149.05,
+    "24": 170.36,
+    "28": 175.28,
+    "29": 174.63,
+    "31": 91.5,
+    "35": 153.49,
+    "36": 139.29,
+    "38": 157.94,
+    "43": 143.32,
+    "53": 126.8,
+    "54": 163.94,
+    "60": 177.86
+  },
+  "warm_start_requested": false,
+  "warm_start_used": false,
+  "warm_start_source": null,
+  "warm_start_feasible": false,
+  "warm_start_workstations": null,
+  "warm_start_raw_task_count": 0,
+  "warm_start_coerced_task_count": 0,
+  "warm_start_unknown_task_ids": [],
+  "warm_start_violations": [],
+  "warm_start_note": "No feasible warm start was passed to CBC."
+}

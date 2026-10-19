@@ -1,0 +1,10 @@
+scenario,order_size,method,milp_status,selected_method,gc_fallback_used,deterministic_peak_slots,stochastic_mean_slots,stochastic_std_slots,stochastic_p50_slots,stochastic_p95_slots,stochastic_max_slots,prob_exceed_deterministic_pct,mean_saving_vs_naive_pct,p95_saving_vs_naive_pct
+balanced,200,Naive,Time Limit,GoalChasing_fallback,True,11.6432,22.17,9.9102,19.4284,41.8043,85.4435,93.4,0.0,0.0
+balanced,200,GoalChasing,Time Limit,GoalChasing_fallback,True,1.1624,19.2508,12.6161,17.7072,42.0402,85.4435,95.15,13.1673,-0.5643
+balanced,200,Selected,Time Limit,GoalChasing_fallback,True,1.1624,19.2508,12.6161,17.7072,42.0402,85.4435,95.15,13.1673,-0.5643
+imbalanced,200,Naive,Time Limit,MILP,False,24.1686,38.2233,12.4311,35.7317,61.192,97.3402,90.35,0.0,0.0
+imbalanced,200,GoalChasing,Time Limit,MILP,False,17.3518,36.3254,14.4699,35.3261,61.192,97.3402,91.55,4.9653,0.0
+imbalanced,200,Selected,Time Limit,MILP,False,17.3518,36.4625,14.223,35.3261,61.192,97.3402,91.55,4.6066,0.0
+stressed,200,Naive,Time Limit,MILP,False,6.4038,20.3462,10.8231,18.097,41.6308,79.6206,95.45,0.0,0.0
+stressed,200,GoalChasing,Time Limit,MILP,False,0.9193,18.6779,12.3738,17.196,41.6308,79.6206,95.2,8.1996,0.0
+stressed,200,Selected,Time Limit,MILP,False,0.6263,18.634,12.4227,17.196,41.6308,79.6206,95.95,8.4153,0.0
