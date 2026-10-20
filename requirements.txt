@@ -1,0 +1,12 @@
+# Optimization (PuLP ships with the CBC solver)
+pulp>=2.7
+
+# Data handling and analysis
+numpy
+pandas
+networkx
+
+# Visualization and notebook
+matplotlib
+nbformat
+jupyter

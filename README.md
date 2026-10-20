@@ -72,9 +72,9 @@ The runnable experiment scripts are located at the repository root, supported by
 | Location | Contents |
 | --- | --- |
 | [`solver/`](solver/) | MILP models for line balancing and sequencing |
-| [`Heuristic/`](Heuristic/) | RPW and Goal Chasing implementations |
-| [`Data/`](Data/) | Synthetic tasks, PCB products and generated order books |
-| [`Results/`](Results/) | Core computational results and robustness summaries |
+| [`heuristic/`](heuristic/) | RPW and Goal Chasing implementations |
+| [`data/`](data/) | Synthetic tasks, PCB products and generated order books |
+| [`results/`](results/) | Core computational results and robustness summaries |
 | [`results_sequencing/`](results_sequencing/) | Mixed-model sequencing experiments |
 | [`results_warm_start/`](results_warm_start/) | Cold-start and MIP-start comparisons |
 | [`results_8h/`](results_8h/) | Extended runtime results |
