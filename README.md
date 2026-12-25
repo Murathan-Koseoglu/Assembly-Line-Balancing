@@ -1,114 +1,103 @@
-# Assembly Line Balancing & Mixed-Model Production Sequencing
+# Assembly Line Balancing and Mixed-Model Sequencing
 
-**Operations Research · Python · Mixed-Integer Linear Programming · Production Planning · Simulation & Analytics**
+[![tests](https://github.com/Murathan-Koseoglu/Assembly-Line-Balancing/actions/workflows/tests.yml/badge.svg)](https://github.com/Murathan-Koseoglu/Assembly-Line-Balancing/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-A two-stage Operations Research project investigating how to design and operate a flexible **printed circuit board (PCB) assembly line**. It combines long-term workstation assignment with short-term production sequencing, and evaluates optimization quality, computation time, production-flow sensitivity, and robustness under uncertainty.
+How many workstations does a PCB assembly line need, and in which order should 10 product
+variants run through it? This project answers both questions with mixed-integer programming,
+compares the results with fast heuristics, and stress-tests them with Monte Carlo simulation.
 
-The project uses **synthetic manufacturing instances**, not confidential factory data or a validated industrial deployment.
+![Stations needed by MILP and by the RPW heuristic](figures/chart5_solution_quality.png)
 
-## Engineering Objectives
+## Results
 
-| Planning horizon | Decision problem | Methods | Operational goal |
-| --- | --- | --- | --- |
-| **Strategic line design** | Assign assembly tasks to workstations | MILP with PuLP/CBC; Ranked Positional Weight (RPW) | Minimize the number of workstations while respecting production constraints |
-| **Operational sequencing** | Choose the production order of PCB product variants | Naive batching; Goal Chasing; Buffer-MILP | Reduce peak inter-station buffer pressure on a fixed line |
+**Line design.** The MILP minimizes the number of stations at a 180-second cycle time, subject to
+precedence, equipment, skill, ergonomic and capacity limits. The Ranked Positional Weight (RPW)
+heuristic solves the same instances in milliseconds.
 
-The two stages connect **manufacturing system design** with **production scheduling and material-flow management**.
+| Instance | MILP, 10 min | MILP, 8 h | Lower bound | RPW heuristic |
+| --- | ---: | ---: | ---: | ---: |
+| 20 tasks | **8** (optimal) | – | 8 | 11 |
+| 40 tasks | **14** (optimal) | – | 14 | 14 |
+| 70 tasks | 22 | **21** | 20 | 24 |
+| 100 tasks | 37 | **36** | 33 | 43 |
 
-## 1. Assembly Line Balancing
+**Sequencing.** On the 14-station line, the order of a 200-board week changes the peak buffer a lot.
+"Best" is the Buffer-MILP result, or Goal Chasing where the MILP hit its 120-second limit with a worse one.
 
-The line-design model considers task precedence, a baseline **180-second cycle time**, equipment compatibility, required worker skills, ergonomic limits, and workstation task capacity. A mixed-integer linear programming (MILP) formulation is compared with an RPW construction heuristic.
+| Weekly demand | Batching | Goal Chasing | Best | Reduction |
+| --- | ---: | ---: | ---: | ---: |
+| Balanced | 11.64 slots | 1.16 | 1.16 | 90 % |
+| One product surges to 30 % | 24.17 slots | 17.35 | 17.35 | 28 % |
+| One heavy product at 50 % | 6.40 slots | 0.92 | 0.63 | 90 % |
 
-### Baseline computational results
+**Uncertainty.** With random task times (2,000 replications), good sequencing still lowers the *average*
+peak buffer by 5–13 %, but the 95th percentile barely moves. A buffer sized on the deterministic
+plan would be far too small, so capacity should be based on simulated p95 values.
 
-| Test instance | Tasks | MILP/CBC stations | RPW stations | MILP/CBC status |
-| --- | ---: | ---: | ---: | --- |
-| Small | 20 | **8** | 11 | **Optimal** |
-| Medium | 40 | **14** | 14 | **Optimal** |
-| Large | 70 | 22 | 24 | Time limit |
-| Extra-large | 100 | 37 | 43 | Time limit |
+![Peak buffer and runtime by sequencing method](figures/chart9_mmsp_comparison.png)
 
-**Interpretation:** Only the small and medium cases are proven optimal. The reported large and extra-large MILP solutions are **feasible incumbents at the time limit**, not verified global optima. Extended runtime experiments improved those incumbents to **21** and **36** stations respectively, still without a proof of optimality.
+## Method
 
-![Line-balancing solution quality comparison](figures/chart5_solution_quality.png)
+```mermaid
+flowchart LR
+    A[Tasks, precedence,<br/>product mix] --> B[Part I: line design<br/>MILP and RPW]
+    B -->|14-station line| C[Part II: sequencing<br/>Buffer-MILP and Goal Chasing]
+    O[Weekly order books] --> C
+    C --> D[Robustness<br/>cycle time, random task times, rework]
+```
 
-The project also evaluates **RPW-based MIP starts (warm starts)** versus cold-start CBC. Warm starts accelerate some instances but do not consistently improve every time-limited solve.
+Total overload turns out to be the same for every production order, so it cannot rank sequences.
+The sequencing model therefore minimizes peak buffer pressure, which does depend on the order.
 
-## 2. Mixed-Model Production Sequencing
+Details: [mathematical model](docs/mathematical_model.md) · [solver](docs/solver.md) ·
+[heuristics](docs/heuristics.md) · [recommendation for planners](docs/recommendation.md) ·
+[full analysis notebook](notebooks/analysis.ipynb)
 
-Using a fixed **14-station medium-instance line**, the second model sequences weekly demand for **10 PCB variants**. It compares naive batching, the **Goal Chasing heuristic**, and a **Buffer-MILP** approach across balanced, imbalanced, and stressed order books.
-
-The objective is **peak buffer pressure**, because the timing of workload accumulation varies with product order. The project distinguishes raw solver solutions from selected solutions and heuristic fallbacks when optimization reaches time limits.
-
-![Sequencing-method comparison](figures/chart9_mmsp_comparison.png)
-
-## 3. Experiments and Robustness Analysis
-
-The computational study includes:
-
-- **Scalability and solver performance:** task instances from 20 to 100 tasks; heuristic versus MILP; time-limited and extended CBC runs.
-- **Warm starts:** RPW feasible assignments supplied as MIP starts to CBC.
-- **Cycle-time sensitivity:** influence of alternative cycle times on line design and buffer performance.
-- **Stochastic processing times:** Monte Carlo evaluation of variable task durations, with **2,000 replications** in the recorded analysis.
-- **Defects and rework:** a synthetic extension introducing additional processing time from random quality events, also evaluated with **2,000 replications**.
-
-These experiments provide **decision-support insights** rather than measured factory performance improvements.
-
-## Technologies and Skills Demonstrated
-
-| Competency | Techniques and tools |
-| --- | --- |
-| **Operations Research** | SALBP-1, mixed-model production sequencing, constrained optimization |
-| **Mathematical Optimization** | Mixed-Integer Linear Programming, PuLP, CBC, MIP starts, time limits and solver status interpretation |
-| **Heuristic Algorithms** | Ranked Positional Weight, Goal Chasing, baseline comparisons |
-| **Production Planning** | Workstation allocation, cycle time, task precedence, variant sequencing, material-flow bottlenecks |
-| **Quantitative Analytics** | Computational benchmarking, sensitivity studies, Monte Carlo simulations, result interpretation |
-| **Python & Visualization** | Python, NumPy, Pandas, NetworkX, Matplotlib, Jupyter |
-
-## Implementation and Results
-
-The runnable experiment scripts are located at the repository root, supported by the following directories:
-
-| Location | Contents |
-| --- | --- |
-| [`solver/`](solver/) | MILP models for line balancing and sequencing |
-| [`heuristic/`](heuristic/) | RPW and Goal Chasing implementations |
-| [`data/`](data/) | Synthetic tasks, PCB products and generated order books |
-| [`results/`](results/) | Core computational results and robustness summaries |
-| [`results_sequencing/`](results_sequencing/) | Mixed-model sequencing experiments |
-| [`results_warm_start/`](results_warm_start/) | Cold-start and MIP-start comparisons |
-| [`results_8h/`](results_8h/) | Extended runtime results |
-| [`figures/`](figures/) | Visualizations of assignments, solver quality, buffers and robustness |
-| [`main.ipynb`](main.ipynb) | Consolidated experimental notebook |
-| [`docs/`](docs/) | Mathematical formulation, methodology, reporting and full project report |
-
-## Reproducing the Experiments
-
-**Requirements:** Python and the dependencies in [`requirements.txt`](requirements.txt), including PuLP/CBC.
+## Run it
 
 ```bash
+git clone https://github.com/Murathan-Koseoglu/Assembly-Line-Balancing.git
+cd Assembly-Line-Balancing
 python -m pip install -r requirements.txt
+python -m pytest
 ```
 
-Run selected experiments from the repository root:
+The tests take a few seconds. They re-check every recorded line design against all constraints with
+code that is independent of the solver, and re-compute the reported peak buffers.
 
-```bash
-python run_engine.py
-python run_engine_sequencing.py
-python run_ct_sensitivity.py
-python run_stochastic_analysis.py
-python run_warm_start_experiment.py small medium large xlarge --time-limit 600
-python run_defects_rework_analysis.py --replications 2000
+| Script | What it does | Runtime |
+| --- | --- | --- |
+| `experiments/run_line_balancing.py` | Part I for all four instances, charts 1–6 | 20+ min |
+| `experiments/run_sequencing.py` | Part II for 12 order books, charts 7–10 | about 20 min |
+| `experiments/run_ct_sensitivity.py` | Cycle times from 150 to 240 s | seconds |
+| `experiments/run_stochastic_analysis.py` | Random task times | 1–2 min |
+| `experiments/run_defects_rework_analysis.py` | Random defects and rework | 2–3 min |
+| `experiments/run_warm_start.py` | CBC with and without an RPW start | about 40 min |
+
+All results are committed, so nothing has to be re-run to inspect them. Station counts at a time
+limit can differ slightly on other hardware.
+
+## Repository
+
+```text
+solver/       MILP models for line balancing and sequencing (PuLP, CBC)
+heuristic/    Ranked Positional Weight and Goal Chasing
+experiments/  Scripts that produce everything in results/ and figures/
+data/         Synthetic instances, product catalogue, order books and their generators
+results/      Recorded solutions and simulation summaries (JSON, CSV)
+notebooks/    Analysis notebook with all tables and charts
+tests/        Feasibility and consistency checks
 ```
 
-Some MILP instances are computationally demanding and may reach configured solver time limits. Runtime depends on hardware, installed solver versions and settings. Recorded results are included for inspection without rerunning long experiments.
+## Limitations
 
-## Technical Scope and Limitations
+- All data is synthetic. The numbers show how the methods behave, not savings in a real factory.
+- The 70- and 100-task results are the best designs found, not proven optima.
+- Changeover times and blocking from full buffers are not modelled.
 
-- The production environment, product demand, processing times and quality events are **synthetic**.
-- Optimality is claimed **only where proven by the solver**; feasible time-limit incumbents are reported separately.
-- The sequencing objective represents modeled buffer pressure rather than a measured physical buffer system.
-- Stochastic and defects/rework studies are **robustness simulations**, not factory-calibrated predictions.
-- Industrial application would require measured operation times, product mix, equipment capabilities, ergonomic data, buffer capacities and quality/rework records.
+## Context
 
-**Project context:** Academic Operations Research / Industrial Engineering case study.
+Academic case study in Operations Research and Industrial Engineering, completed by a group of five.
+Released under the [MIT License](LICENSE).

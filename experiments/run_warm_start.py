@@ -1,26 +1,23 @@
 """
-run_warm_start_experiment.py
-
-Part I RPW-to-MILP MIP-start experiment.
+Part I warm-start experiment: does an RPW solution help CBC?
 
 Purpose
 -------
-This script tests the professor's suggestion:
-use the RPW heuristic line-balancing solution as a feasible MIP start for the
-Part I MILP/CBC solver.
+Uses the RPW line-balancing solution as a feasible MIP start for the Part I
+MILP and measures whether CBC gets faster or finds better solutions.
 
 It compares two modes under the same time limit:
 1. cold_start: CBC starts without a heuristic incumbent.
 2. rpw_warm_start: CBC receives the RPW assignment via PuLP setInitialValue(...)
    and warmStart=True.
 
-Important academic reporting note:
+Reporting note:
 The RPW assignment is NOT fixed. CBC can improve it. A time-limit solution is
 still reported as a feasible incumbent, not as a proven optimum.
 
 Outputs
 -------
-results_warm_start/
+results/warm_start/
   heuristic_<instance>_rpw.json
   solver_<instance>_cold_start.json
   solver_<instance>_rpw_warm_start.json
@@ -37,9 +34,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
-import shutil
 import sys
-import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List
@@ -69,16 +64,14 @@ def load_json(path: Path) -> Any:
 
 
 def resolve_project_dirs(root: Path) -> Dict[str, Path]:
-    results_dir = root / "Results"
-    if not results_dir.exists():
-        results_dir = root / "results"
+    results_dir = root / "results"
 
     return {
         "root": root,
         "solver": root / "solver",
-        "heuristic": root / "Heuristic" if (root / "Heuristic").exists() else root / "heuristic",
+        "heuristic": root / "heuristic",
         "results": results_dir,
-        "results_warm_start": root / "results_warm_start",
+        "results_warm_start": results_dir / "warm_start",
         "logs_warm_start": root / "logs_warm_start",
     }
 
@@ -102,8 +95,8 @@ def summarize_result(instance: str, mode: str, time_limit: int, result: Dict[str
         "warm_start_workstations": result.get("warm_start_workstations"),
         "num_variables": result.get("num_variables"),
         "num_constraints": result.get("num_constraints"),
-        "output_json": str(output_json.as_posix()),
-        "log_file": str(log_file.as_posix()),
+        "output_json": output_json.name,
+        "log_file": log_file.name,
     }
 
 
@@ -183,7 +176,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
     dirs = resolve_project_dirs(root)
     dirs["results_warm_start"].mkdir(exist_ok=True)
     dirs["logs_warm_start"].mkdir(exist_ok=True)
@@ -272,7 +265,7 @@ def main() -> None:
             "Compares cold-start CBC with CBC initialized from the RPW heuristic assignment "
             "using PuLP setInitialValue and PULP_CBC_CMD(warmStart=True)."
         ),
-        "academic_note": (
+        "reporting_note": (
             "The RPW assignment is a MIP start only. Variables are not fixed. "
             "Time-limit solutions remain feasible incumbents, not proven optima."
         ),

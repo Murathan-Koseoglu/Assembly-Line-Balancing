@@ -1,12 +1,12 @@
-﻿"""
-run_part1_8h_single.py
+"""
+Extended-runtime run (default 8 h) for one hard Part I instance.
 
-Safe single-instance 8-hour Part I MILP runner.
+    python experiments/run_extended_runtime.py large 28800
 
 Purpose:
 - Run only one Part I instance, usually large first.
-- Store the 8-hour result in results_8h/.
-- Restore the normal 600-second Results/solver_<instance>.json afterward.
+- Store the 8-hour result in results/extended_runtime/.
+- Restore the normal 600-second results/solver_<instance>.json afterward.
 - Keep the main project benchmark clean.
 """
 
@@ -32,7 +32,7 @@ def save_json(path: Path, data):
 
 
 def main():
-    root = Path(__file__).resolve().parent
+    root = Path(__file__).resolve().parents[1]
 
     instance = sys.argv[1] if len(sys.argv) >= 2 else "large"
     time_limit = int(sys.argv[2]) if len(sys.argv) >= 3 else 28800
@@ -40,12 +40,10 @@ def main():
     if instance not in VALID_INSTANCES:
         raise SystemExit(f"Allowed instances are: {sorted(VALID_INSTANCES)}")
 
-    results_dir = root / "Results"
-    if not results_dir.exists():
-        results_dir = root / "results"
+    results_dir = root / "results"
 
-    results_8h_dir = root / "results_8h"
-    logs_8h_dir = root / "logs_8h"
+    results_8h_dir = results_dir / "extended_runtime"
+    logs_8h_dir = root / "logs_extended_runtime"
     results_8h_dir.mkdir(exist_ok=True)
     logs_8h_dir.mkdir(exist_ok=True)
 
@@ -63,6 +61,10 @@ def main():
     solver_dir = root / "solver"
     sys.path.insert(0, str(solver_dir))
 
+    # The solver prints box-drawing characters; without UTF-8 a Windows console
+    # crashes after the solve and the 8-hour result is lost.
+    sys.stdout.reconfigure(encoding="utf-8")
+
     from milp_model import solve_albp
 
     print("=" * 70)
@@ -79,7 +81,7 @@ def main():
     wall_start = time.time()
 
     try:
-        result = solve_albp(instance, time_limit_seconds=time_limit)
+        solve_albp(instance, time_limit_seconds=time_limit)
     except Exception:
         print("\nERROR during solve. Restoring normal 600-second result.")
         shutil.copy2(baseline_600s, normal_result)
@@ -88,7 +90,7 @@ def main():
     wall_runtime = time.time() - wall_start
     finished_at = datetime.now().isoformat(timespec="seconds")
 
-    # solve_albp writes to the normal Results/solver_<instance>.json.
+    # solve_albp writes to the normal results/solver_<instance>.json.
     # Copy that result to the experiment folder.
     if not normal_result.exists():
         raise SystemExit(f"Expected solver output was not created: {normal_result}")

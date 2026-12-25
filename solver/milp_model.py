@@ -361,7 +361,7 @@ def solve_albp(
 
     solver = pulp.PULP_CBC_CMD(**solver_kwargs)
 
-    print(f"\n  Solving...")
+    print("\n  Solving...")
     start_time = time.time()
     model.solve(solver)
     runtime = time.time() - start_time
@@ -421,7 +421,7 @@ def solve_albp(
     for k, task_list in assignment.items():
         workload[k] = sum(duration[i] for i in task_list)
 
-    print(f"\n  ── RESULTS ──────────────────────────────────────")
+    print("\n  ── RESULTS ──────────────────────────────────────")
     print(f"  Status          : {status}")
     print(f"  Workstations    : {workstations_used}")
     print(f"  Runtime         : {runtime:.2f}s")
@@ -432,7 +432,7 @@ def solve_albp(
         print(f"  Warm start used : {'YES' if warm_start_used else 'NO'}")
 
     if assignment:
-        print(f"\n  ── ASSIGNMENT ───────────────────────────────────")
+        print("\n  ── ASSIGNMENT ───────────────────────────────────")
         for k in sorted(assignment.keys()):
             task_list = assignment[k]
             load = workload[k]
@@ -497,7 +497,7 @@ if __name__ == "__main__":
         all_results[instance] = result
 
     print(f"\n{'='*60}")
-    print(f"  FINAL COMPARISON TABLE")
+    print("  FINAL COMPARISON TABLE")
     print(f"{'='*60}")
     print(f"  {'Instance':<10} {'Status':<12} {'Stations':<10} "
           f"{'Runtime(s)':<12} {'Gap%':<8}")
@@ -510,4 +510,4 @@ if __name__ == "__main__":
               f"{r['runtime_seconds']:<12.2f} "
               f"{gap_text:<8}")
 
-    print(f"\nAll solver runs complete!")
+    print("\nAll solver runs complete!")

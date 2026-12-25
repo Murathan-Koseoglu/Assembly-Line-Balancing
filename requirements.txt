@@ -1,12 +1,8 @@
-# Optimization (PuLP ships with the CBC solver)
-pulp>=2.7
-
-# Data handling and analysis
+# PuLP 4 removed the LpVariable(cat=...) and bundled-CBC API that the models use
+pulp>=2.7,<4
 numpy
 pandas
 networkx
-
-# Visualization and notebook
 matplotlib
-nbformat
 jupyter
+pytest

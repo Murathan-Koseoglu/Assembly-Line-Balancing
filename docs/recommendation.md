@@ -1,6 +1,6 @@
 # Managerial Recommendation — Two-Stage Mixed-Model Assembly Line Balancing and Sequencing
 
-**Project:** Assembly Line Balancing FLEXIBLE — PCB Production  
+**Project:** Assembly line balancing for PCB production
 **Context:** Two-stage Operations Research model: long-term line design + short-term weekly sequencing, with robustness extensions for uncertainty and defects/rework.
 
 ---
@@ -85,7 +85,7 @@ This is measured in buffer slots.
 
 ---
 
-## 4. The Key Academic Insight
+## 4. The Key Insight
 
 Total overload is sequence-invariant:
 
@@ -95,11 +95,11 @@ Total overload depends on the product quantities, not on the product order.
 
 In simplified form:
 
-\[
+```math
 \sum_n \sum_k \text{overload}(k,n)
 =
 \sum_p d_p \sum_k \max(0, t(k,p)-CT)
-\]
+```
 
 There is no sequence-position index in the final expression. Therefore, total overload cannot distinguish naive batching from intelligent interleaving when the same products are produced.
 

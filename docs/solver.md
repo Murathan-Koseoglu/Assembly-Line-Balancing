@@ -8,7 +8,7 @@ The project combines:
 2. **Part II — Short-term mixed-model sequencing**
 3. **Additional realism and robustness experiments**
 
-The implementation is not presented as a final industrial deployment system. It is an academic decision-support prototype that documents the mathematical model, solver logic, computational results, runtime behavior, heuristic comparisons, robustness checks, and limitations.
+The implementation is not presented as a final industrial deployment system. It is a decision-support prototype that documents the mathematical model, solver logic, computational results, runtime behavior, heuristic comparisons, robustness checks, and limitations.
 
 ---
 
@@ -26,7 +26,7 @@ The current implementation uses:
 
 PuLP is used because it allows the project to express binary assignment variables, binary sequencing variables, continuous buffer variables, linear objective functions, and linear constraints in a clear Python-based modeling structure.
 
-CBC is used because it is an open-source MILP solver and can solve small and medium academic instances without requiring a commercial license.
+CBC is used because it is an open-source MILP solver and can solve small and medium instances without requiring a commercial license.
 
 ---
 
@@ -38,17 +38,17 @@ The project contains binary yes/no decisions and continuous performance measures
 
 The long-term line-design problem asks:
 
-> Should task \(i\) be assigned to workstation \(k\)?
+> Should task $i$ be assigned to workstation $k$?
 
 This is naturally modeled with binary variables:
 
-\[
+```math
 x_{ik} =
 \begin{cases}
 1, & \text{if task } i \text{ is assigned to workstation } k \\
 0, & \text{otherwise}
 \end{cases}
-\]
+```
 
 The objective is to minimize the number of opened workstations. The main constraints are linear: assignment, cycle time, precedence, equipment compatibility, ergonomic limit, skill compatibility, and maximum tasks per station.
 
@@ -58,25 +58,25 @@ Therefore, Part I is modeled as a **SALBP-1 type MILP**.
 
 The short-term sequencing problem asks:
 
-> Should product \(p\) be produced at sequence position \(n\)?
+> Should product $p$ be produced at sequence position $n$?
 
 This is also naturally modeled with binary variables:
 
-\[
+```math
 x_{np} =
 \begin{cases}
 1, & \text{if product } p \text{ is produced at position } n \\
 0, & \text{otherwise}
 \end{cases}
-\]
+```
 
 The model also uses continuous variables to track accumulated buffer pressure:
 
-\[
+```math
 B_{kn} \geq 0
-\]
+```
 
-where \(B_{kn}\) is the buffer pressure at station \(k\) after sequence position \(n\).
+where $B_{kn}$ is the buffer pressure at station $k$ after sequence position $n$.
 
 Therefore, Part II is modeled as a **mixed-model sequencing MILP with buffer-pressure variables**.
 
@@ -163,7 +163,7 @@ The large and xlarge instances are intentionally used as computational stress te
 
 These results show that the exact MILP solver becomes computationally difficult as the number of tasks increases. The outputs are still useful as feasible line-design candidates, but they are not proof of global optimality.
 
-This supports the academic point that exact MILP is useful for proof and high-quality solutions on smaller instances, while heuristic methods and extended experiments are useful for larger-scale planning.
+This supports the point that exact MILP is useful for proof and high-quality solutions on smaller instances, while heuristic methods and extended experiments are useful for larger-scale planning.
 
 ---
 
@@ -239,15 +239,15 @@ It uses:
 
 The objective is:
 
-\[
+```math
 \min B_{\max} + \varepsilon \sum_{k \in K} \sum_{n=1}^{N} B_{kn}
-\]
+```
 
 where:
 
-- \(B_{\max}\) is the maximum buffer pressure across all stations and sequence positions,
-- \(B_{kn}\) is the buffer pressure at station \(k\) after sequence position \(n\),
-- \(\varepsilon\) is a small tie-breaking weight.
+- $B_{\max}$ is the maximum buffer pressure across all stations and sequence positions,
+- $B_{kn}$ is the buffer pressure at station $k$ after sequence position $n$,
+- $\varepsilon$ is a small tie-breaking weight.
 
 This objective is used because total overload is sequence-invariant and cannot distinguish good and bad product sequences. Peak buffer pressure is sequence-dependent and better represents temporary production stress.
 
@@ -296,7 +296,7 @@ For Part II, the solver output separates:
 
 If the raw time-limited MILP incumbent is worse than the Goal Chasing solution, the reporting layer can select the Goal Chasing sequence as a transparent fallback while preserving the raw MILP result.
 
-This is important for academic honesty: the project does not hide solver weakness and does not claim that every selected result is a proven MILP optimum.
+The project does not hide solver weakness and does not claim that every selected result is a proven MILP optimum.
 
 ---
 
@@ -384,38 +384,17 @@ The extension uses:
 
 Outputs include:
 
-- `Results/defects_rework_analysis.json` or `results/defects_rework_analysis.json`,
-- `Results/defects_rework_summary.csv` or `results/defects_rework_summary.csv`,
+- `results/defects_rework_analysis.json`,
+- `results/defects_rework_summary.csv`,
 - `figures/chart13_defects_rework_robustness.png`.
 
 The defects/rework extension is a synthetic robustness simulation, not calibrated industrial validation. Real industrial use would require quality logs, inspection outcomes, defect probabilities, rework records, and measured rework times.
 
 ---
 
-## 15. Current Submission State
+## 15. Conclusion
 
-The solver implementation is complete for the current academic project scope.
-
-The current version includes:
-
-- correct time-limit gap reporting,
-- best-bound fields or explanatory notes where available,
-- explicit selected-sequence fields in Part II result files,
-- honest fallback labeling in charts, tables, and console output,
-- no overclaiming of optimality for time-limit results,
-- extended runtime comparison,
-- RPW MIP-start / warm-start comparison,
-- stochastic task-time robustness,
-- defects/rework robustness extension,
-- calibration discussion for real industrial application.
-
-The main remaining requirement for final submission is consistency: the notebook, exported report files, README, and auxiliary documentation should all describe the same current results.
-
----
-
-## 16. Solver Approach Conclusion
-
-The solver implementation is appropriate for the academic project scope.
+The solver implementation is appropriate for the project scope.
 
 The project demonstrates:
 
@@ -431,4 +410,4 @@ The project demonstrates:
 - transparent handling of time-limit and fallback cases,
 - stochastic and defects/rework robustness checks.
 
-The solver approach fits the project because both the line-balancing and sequencing decisions are naturally represented with binary variables and linear constraints. MILP with PuLP/CBC is therefore an appropriate solver-based approach for the implemented academic decision-support model.
+The solver approach fits the project because both the line-balancing and sequencing decisions are naturally represented with binary variables and linear constraints. MILP with PuLP/CBC is therefore an appropriate solver-based approach for the implemented decision-support model.

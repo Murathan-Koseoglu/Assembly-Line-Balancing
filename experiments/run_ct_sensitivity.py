@@ -1,8 +1,4 @@
-"""
-run_ct_sensitivity.py — Cycle-time sensitivity analysis (professor's "important parameters")
-
-The professor's written guideline asks:
-    "How sensitive is the recommendation to changes in important parameters?"
+"""Cycle-time sensitivity: how does peak buffer pressure react to a faster or slower takt?
 
 Cycle time (CT) is the most important parameter in any assembly-line design: it
 determines the takt rate, the number of stations required, and the peak buffer
@@ -21,18 +17,17 @@ The result feeds Chart 11:
     CT (s)   Scenario   Order size   Naive peak slots   GC peak slots   Saving %
 
 Run:
-    python run_ct_sensitivity.py
+    python experiments/run_ct_sensitivity.py
 """
 
 import os
 import sys
 import json
-import copy
 
 # Force UTF-8 output on Windows
 sys.stdout.reconfigure(encoding="utf-8")
 
-SCRIPT_DIR    = os.path.dirname(os.path.abspath(__file__))
+SCRIPT_DIR    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR      = os.path.join(SCRIPT_DIR, "data")
 SOLVER_DIR    = os.path.join(SCRIPT_DIR, "solver")
 HEURISTIC_DIR = os.path.join(SCRIPT_DIR, "heuristic")
@@ -43,7 +38,6 @@ FIG_DIR       = os.path.join(SCRIPT_DIR, "figures")
 for d in (DATA_DIR, SOLVER_DIR, HEURISTIC_DIR, UTILS_DIR):
     sys.path.insert(0, d)
 
-import pulp
 from mmsp_solver import (
     load_json,
     build_station_product_loads,

@@ -37,14 +37,14 @@ The basic idea is:
 
 For each task, the heuristic calculates a positional weight:
 
-\[
+```math
 PW_i = t_i + \sum_{j \in Succ(i)} t_j
-\]
+```
 
 where:
 
-- \(t_i\) is the processing time of task \(i\),
-- \(Succ(i)\) is the set of successor tasks that depend on task \(i\).
+- $t_i$ is the processing time of task $i$,
+- $Succ(i)$ is the set of successor tasks that depend on task $i$.
 
 Tasks with higher positional weight are considered more important because they influence more downstream work.
 
@@ -122,7 +122,6 @@ Current final-project interpretation:
 
 The heuristic is therefore functional as a second method for the Part I line-balancing decision problem. It does not replace the MILP, but it provides a meaningful fast benchmark for solution quality, runtime, and scalability.
 
-
 ---
 
 # Part II Heuristic — Goal Chasing Method
@@ -135,16 +134,16 @@ The basic idea is:
 
 > The production sequence should follow the ideal product mix as closely as possible at every sequence position.
 
-At each position \(n\), the heuristic chooses the product that minimizes the deviation between:
+At each position $n$, the heuristic chooses the product that minimizes the deviation between:
 
 - the actual cumulative production so far,
 - the ideal cumulative production according to demand proportions.
 
 For each possible product choice, the heuristic calculates a deviation score:
 
-\[
+```math
 Dev(p,n) = \sum_{q \in P} \left( Actual_{q,n} - Ideal_{q,n} \right)^2
-\]
+```
 
 The product with the smallest deviation is selected for the next position.
 
@@ -174,9 +173,9 @@ In real-world language:
 
 Goal Chasing creates a feasible product sequence as follows:
 
-1. Read the weekly demand quantity \(D_p\) for every product type.
+1. Read the weekly demand quantity $D_p$ for every product type.
 2. Start with an empty production sequence.
-3. At each sequence position \(n\), consider only products with remaining demand.
+3. At each sequence position $n$, consider only products with remaining demand.
 4. For each candidate product, calculate how close the resulting cumulative production would be to the ideal demand trajectory.
 5. Choose the product with the smallest deviation.
 6. Reduce the remaining demand of the selected product by one.
@@ -229,7 +228,7 @@ The heuristic is therefore already functional as a second method for the Part II
 
 ---
 
-## 12. Important Academic Note
+## 12. What the heuristic does not guarantee
 
 Goal Chasing is a heuristic, not an exact optimization method.
 

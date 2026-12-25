@@ -101,7 +101,7 @@ def run_rpw(instance_name):
     # Step 2: Sort by positional weight descending
     sorted_tasks = sorted(task_ids, key=lambda i: weights[i], reverse=True)
 
-    print(f"\n  Top 5 tasks by positional weight:")
+    print("\n  Top 5 tasks by positional weight:")
     for i in sorted_tasks[:5]:
         print(f"    Task {i:>3} | Weight: {weights[i]:>4}s | "
               f"Duration: {duration[i]:>3}s | "
@@ -224,7 +224,7 @@ def run_rpw(instance_name):
             feasible = False
             violations.append(f"Precedence violated: {pred} before {succ}")
 
-    print(f"\n  ── RESULTS ──────────────────────────────────────")
+    print("\n  ── RESULTS ──────────────────────────────────────")
     print(f"  Workstations    : {workstations_used}")
     print(f"  Runtime         : {runtime*1000:.2f}ms")
     print(f"  Feasible        : {'YES' if feasible else 'NO'}")
@@ -232,7 +232,7 @@ def run_rpw(instance_name):
         for v in violations[:5]:
             print(f"  WARNING: {v}")
 
-    print(f"\n  ── ASSIGNMENT ───────────────────────────────────")
+    print("\n  ── ASSIGNMENT ───────────────────────────────────")
     for s_idx, station in active_stations:
         util = station["load"] / CT * 100
         eq   = get_station_equipment(s_idx)
@@ -280,7 +280,7 @@ if __name__ == "__main__":
         all_results[instance] = result
 
     print(f"\n{'='*60}")
-    print(f"  RPW HEURISTIC — FINAL COMPARISON TABLE")
+    print("  RPW HEURISTIC — FINAL COMPARISON TABLE")
     print(f"{'='*60}")
     print(f"  {'Instance':<10} {'Stations':<10} {'Runtime':<12} {'Feasible':<10}")
     print(f"  {'-'*44}")
@@ -289,4 +289,4 @@ if __name__ == "__main__":
               f"{r['runtime_ms']:<12.2f}ms "
               f"{'YES' if r['feasible'] else 'NO':<10}")
 
-    print(f"\nAll heuristic runs complete!")
+    print("\nAll heuristic runs complete!")

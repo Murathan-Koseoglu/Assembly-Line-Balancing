@@ -1,19 +1,10 @@
-"""
-╔══════════════════════════════════════════════════════════════════════════════╗
-║         ASSEMBLY LINE BALANCING — PART II: SEQUENCING ENGINE                 ║
-║                                                                              ║
-║  This is the CONTROL PANEL for Mixed-Model Sequencing (Part II).             ║
-║  Change the parameters in the USER INPUTS section, then press ▶ in VS Code. ║
-║                                                                              ║
-║  The engine will:                                                            ║
-║    1. Generate the 12 weekly order books (3 scenarios × 4 sizes)             ║
-║    2. Run the goal-chasing heuristic on every combination                    ║
-║    3. Run the MMSP MILP solver on every combination                          ║
-║    4. Print a side-by-side comparison table                                  ║
-║                                                                              ║
-║  PREREQUISITE: run_engine.py must have been run at least once so that        ║
-║  the Part I station assignments (results/solver_medium.json, etc.) exist.   ║
-╚══════════════════════════════════════════════════════════════════════════════╝
+"""Part II: sequence the 12 weekly order books with Goal Chasing and the Buffer-MILP.
+
+Generates 3 demand scenarios x 4 order-book sizes, solves each with both methods,
+prints a comparison table and draws charts 7-10. Needs the Part I result files in
+results/ (they are committed; run_line_balancing.py regenerates them).
+
+    python experiments/run_sequencing.py
 """
 
 import os
@@ -26,10 +17,10 @@ sys.stderr.reconfigure(encoding="utf-8")
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# USER INPUTS — CHANGE THESE TO TEST DIFFERENT SCENARIOS
+# Parameters
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# Which Part I instance to use? (must match a run_engine.py output)
+# Which Part I instance to use? (must match a run_line_balancing.py output)
 PART1_INSTANCE = "medium"
 
 # Use the MILP solver's station assignment or the RPW heuristic's?
@@ -58,7 +49,7 @@ def format_gap_for_console(gap, status=None, note=None):
     """
     Format MIP-gap values safely for console tables.
 
-    Important academic rule:
+    Reporting rule:
     - A numerical 0.00% gap is printed only when a real numeric gap exists.
     - If mmsp_solver.py reports None/null for time-limit cases, print "n/a"
       instead of crashing or pretending that the gap is 0.00%.
@@ -95,7 +86,7 @@ def main():
     """Run the full Part II sequencing pipeline."""
 
     # ── Set up module search paths ────────────────────────────────────────────
-    script_dir    = os.path.dirname(os.path.abspath(__file__))
+    script_dir    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_dir      = os.path.join(script_dir, "data")
     solver_dir    = os.path.join(script_dir, "solver")
     heuristic_dir = os.path.join(script_dir, "heuristic")
@@ -105,7 +96,7 @@ def main():
 
     # ── Banner ────────────────────────────────────────────────────────────────
     print("=" * 70)
-    print("  ASSEMBLY LINE BALANCING — PART II: SEQUENCING ENGINE")
+    print("  PART II: MIXED-MODEL SEQUENCING")
     print("=" * 70)
     print(f"  Part I instance   : {PART1_INSTANCE}")
     print(f"  Part I method     : {PART1_METHOD}")
@@ -124,7 +115,7 @@ def main():
     )
     if not os.path.exists(part1_results):
         print(f"\n  ERROR: Part I results not found at:\n  {part1_results}")
-        print("  Please run run_engine.py first to generate Part I results.")
+        print("  Please run experiments/run_line_balancing.py first to generate Part I results.")
         sys.exit(1)
 
     # Also check that the instance JSON has "duration_sec_original" — i.e.,
@@ -257,13 +248,13 @@ def main():
                   f"{sel_sv_s:>10}  {sel_method:>14}  {ml_rt_s:>9}  {fin_status}")
 
     print(f"\n  {'-'*120}")
-    print(f"  Naive    = naive batch baseline    GC = Goal Chasing  (Miltenburg 1989)")
-    print(f"  MILP-raw = CBC's actual incumbent  Selected = best of (MILP, GC warm-start)")
-    print(f"  '*'      = GC-fallback applied (CBC timed out worse than warm-start)")
-    print(f"  Sel-Save% = (1 - Selected / Naive) * 100  (reduction vs naive batching)")
-    print(f"  When MILP is Optimal: the MILP value is proven for the implemented objective.")
-    print(f"  When MILP hits Time Limit: Selected may use the GC fallback if raw MILP is worse.")
-    print(f"  Time-limit MIP gap may be printed as n/a when CBC/PuLP bound is unavailable.")
+    print("  Naive    = naive batch baseline    GC = Goal Chasing  (Miltenburg 1989)")
+    print("  MILP-raw = CBC's actual incumbent  Selected = best of (MILP, GC warm-start)")
+    print("  '*'      = GC-fallback applied (CBC timed out worse than warm-start)")
+    print("  Sel-Save% = (1 - Selected / Naive) * 100  (reduction vs naive batching)")
+    print("  When MILP is Optimal: the MILP value is proven for the implemented objective.")
+    print("  When MILP hits Time Limit: Selected may use the GC fallback if raw MILP is worse.")
+    print("  Time-limit MIP gap may be printed as n/a when CBC/PuLP bound is unavailable.")
     print(f"  Part I base: {PART1_INSTANCE} instance | {PART1_METHOD} assignment | CT=180s")
     print()
 
@@ -300,16 +291,16 @@ def main():
                       f"{'N/A':>9}  {'N/A':>9}  {'Not run':<16}")
 
     print(f"\n  {'-'*95}")
-    print(f"  Variables = |x| + |B| + 1 (B_max)  |  Constraints = balance + peak + assignment")
-    print(f"  Stress test: larger order books, especially 100/200 orders, are expected to hit the 120s time limit.")
+    print("  Variables = |x| + |B| + 1 (B_max)  |  Constraints = balance + peak + assignment")
+    print("  Stress test: larger order books, especially 100/200 orders, are expected to hit the 120s time limit.")
     print()
     print("=" * 70)
-    print("  SEQUENCING ENGINE RUN COMPLETE")
+    print("  SEQUENCING RUN COMPLETE")
     print("=" * 70)
 
-    # ── STEP 5: Academic insight ──────────────────────────────────────────────
+    # ── STEP 5: Key findings ──────────────────────────────────────────────
     print()
-    print("  KEY FINDINGS (for Section 8C interpretation):")
+    print("  KEY FINDINGS")
     print()
     print("  FINDING 1 — Total overload is SEQUENCE-INVARIANT (mathematical proof):")
     print("    total_overload = sum_p demand[p] * sum_k max(0, t[k,p] - CT)")
@@ -341,8 +332,6 @@ def main():
 
     # ── STEP 6: Generate Part II charts ──────────────────────────────────────
     # Charts are saved to the figures/ folder.
-    # They are generated here (after results exist) so the student never has
-    # to run visualizer.py separately.
     print("=" * 70)
     print("  STEP 6: GENERATING PART II CHARTS")
     print("=" * 70)
@@ -381,7 +370,7 @@ def main():
             method     = "heuristic",
         )
 
-        print(f"\n  Chart 9: MILP vs goal-chasing full comparison")
+        print("\n  Chart 9: MILP vs goal-chasing full comparison")
         plot_mmsp_comparison()
 
         print(f"\n  Chart 10: Buffer dynamics fill-and-empty "
@@ -397,7 +386,7 @@ def main():
 
     except Exception as e:
         print(f"  WARNING: Chart generation failed: {e}")
-        print("  Results were still saved to results_sequencing/.")
+        print("  Results were still saved to results/sequencing/.")
         print("  You can generate charts later by running utils/visualizer.py")
 
     print()

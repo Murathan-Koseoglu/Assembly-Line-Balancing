@@ -2,8 +2,7 @@
 run_defects_rework_analysis.py
 ==============================
 
-Defects/rework realism extension for the current
-assembly_line_balancing_FLEXIBLE project.
+Defects/rework realism extension for the fixed 14-station line.
 
 Purpose
 -------
@@ -45,15 +44,15 @@ Outputs
 
 Run
 ---
-    python run_defects_rework_analysis.py
+    python experiments/run_defects_rework_analysis.py
 
 Optional examples
 -----------------
-    python run_defects_rework_analysis.py --replications 1000
-    python run_defects_rework_analysis.py --cases balanced:200 imbalanced:200 stressed:200
+    python experiments/run_defects_rework_analysis.py --replications 1000
+    python experiments/run_defects_rework_analysis.py --cases balanced:200 imbalanced:200 stressed:200
 
-Academic wording
-----------------------
+Interpretation
+--------------
 This is a stochastic robustness simulation with synthetic defect/rework
 assumptions. It is not a proof of stochastic optimality and it is not calibrated
 with real defect logs. It shows how defect/rework uncertainty can change buffer
@@ -124,25 +123,14 @@ DEFAULT_PRODUCT_REWORK_RISK_MULTIPLIER = {
     "PCB-OEM": 1.15,
 }
 
-SCRIPT_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parents[1]  # repository root
 
 
-def find_dir(*names: str) -> Path:
-    for name in names:
-        path = SCRIPT_DIR / name
-        if path.exists():
-            return path
-    # Prefer the first name if no folder exists yet.
-    path = SCRIPT_DIR / names[0]
-    path.mkdir(parents=True, exist_ok=True)
-    return path
-
-
-DATA_DIR = find_dir("data", "Data")
+DATA_DIR = SCRIPT_DIR / "data"
 ORDERS_DIR = DATA_DIR / "orders"
-RESULTS_DIR = find_dir("results", "Results")
-SEQ_RESULTS_DIR = find_dir("results_sequencing", "Results_sequencing")
-FIG_DIR = find_dir("figures", "Figures")
+RESULTS_DIR = SCRIPT_DIR / "results"
+SEQ_RESULTS_DIR = RESULTS_DIR / "sequencing"
+FIG_DIR = SCRIPT_DIR / "figures"
 
 
 # ---------------------------------------------------------------------------
@@ -836,7 +824,7 @@ def main() -> None:
     print(f"Project root       : {SCRIPT_DIR}")
     print(f"Results folder     : {RESULTS_DIR}")
     print(f"Figures folder     : {FIG_DIR}")
-    print(f"Fixed line         : medium solver line")
+    print("Fixed line         : medium solver line")
     print(f"Stations used      : {context['workstations_used']}")
     print(f"Cycle time         : {context['cycle_time']:.0f}s")
     print(f"Replications       : {args.replications}")
@@ -922,7 +910,7 @@ def main() -> None:
     print(f"Saved CSV summary  : {csv_path}")
     print(f"Saved chart        : {chart_path}")
     print()
-    print("Academic conclusion:")
+    print("Conclusion:")
     print("  The stochastic model now includes task-time variation plus random defects/rework.")
     print("  Defects/rework increase buffer risk and show why real defect logs and rework")
     print("  times are needed for industrial calibration.")

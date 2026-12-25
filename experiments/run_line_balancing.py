@@ -1,14 +1,11 @@
-"""
-╔══════════════════════════════════════════════════════════════════════════════╗
-║              ASSEMBLY LINE BALANCING — FLEXIBLE ENGINE                       ║
-║                                                                              ║
-║  This is the CONTROL PANEL of your optimization engine.                      ║
-║  Change the numbers below, then press the Play button (▶) in VS Code.        ║
-║  The engine will generate data, solve with MILP, solve with Heuristic,       ║
-║  and save all results automatically.                                         ║
-║                                                                              ║
-║  The mathematical model NEVER changes. Only the parameters change.           ║
-╚══════════════════════════════════════════════════════════════════════════════╝
+"""Part I: generate the instances, solve each with MILP and RPW, and draw charts 1-6.
+
+Edit the parameters below to test another scenario, then run from the repository root:
+
+    python experiments/run_line_balancing.py
+
+With the default 600 s limit the large and xlarge instances run into the time limit,
+so a full run takes a bit over 20 minutes.
 """
 
 import os
@@ -20,7 +17,7 @@ sys.stdout.reconfigure(encoding='utf-8')
 sys.stderr.reconfigure(encoding='utf-8')
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# USER INPUTS — CHANGE THESE TO TEST DIFFERENT SCENARIOS
+# Parameters
 # ═══════════════════════════════════════════════════════════════════════════════
 
 CYCLE_TIME            = 180    # Target cycle time in seconds (try: 150, 180, 240)
@@ -39,14 +36,14 @@ INSTANCES = {
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# ENGINE LOGIC — DO NOT MODIFY BELOW THIS LINE
+# Pipeline
 # ═══════════════════════════════════════════════════════════════════════════════
 
 def main():
     """Run the full optimization pipeline with the parameters defined above."""
 
     # Set up folder paths based on this file's location
-    script_dir    = os.path.dirname(os.path.abspath(__file__))
+    script_dir    = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     data_dir      = os.path.join(script_dir, "data")
     solver_dir    = os.path.join(script_dir, "solver")
     heuristic_dir = os.path.join(script_dir, "heuristic")
@@ -67,7 +64,7 @@ def main():
 
     # Print the configuration banner
     print("=" * 70)
-    print("  ASSEMBLY LINE BALANCING — FLEXIBLE ENGINE")
+    print("  PART I: ASSEMBLY LINE BALANCING")
     print("=" * 70)
     print(f"  Cycle Time            : {CYCLE_TIME} seconds")
     print(f"  Max Ergonomic Load    : {MAX_ERGONOMIC} points")
@@ -162,7 +159,7 @@ def main():
           f"MaxTasks<={MAX_TASKS_PER_STATION} | Seed={RANDOM_SEED}")
     print()
     print("=" * 70)
-    print("  ENGINE RUN COMPLETE")
+    print("  RUN COMPLETE")
     print("=" * 70)
 
     # STEP 5: Generate Part I charts (saved to figures/ folder)

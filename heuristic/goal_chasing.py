@@ -64,7 +64,7 @@ def run_goal_chasing(scenario_name, order_size,
 
     Returns
     -------
-    dict : result summary (also saved to results_sequencing/).
+    dict : result summary (also saved to results/sequencing/).
     """
     print(f"\n{'='*60}")
     print(f"  GOAL CHASING — {scenario_name.upper()} / {order_size} orders")
@@ -184,7 +184,7 @@ def run_goal_chasing(scenario_name, order_size,
     for k_str in overload_per_station:
         overload_per_station[k_str] = round(overload_per_station[k_str], 2)
 
-    print(f"\n  ── RESULTS ──────────────────────────────────────")
+    print("\n  ── RESULTS ──────────────────────────────────────")
     print(f"  Total overload  : {total_overload}s")
     print(f"  Runtime         : {runtime * 1000:.2f}ms")
     print(f"  Feasible        : {'YES' if feasible else 'NO'}")
@@ -222,7 +222,7 @@ def run_goal_chasing(scenario_name, order_size,
         if naive_sequence else None
     )
 
-    print(f"\n  ── BUFFER ANALYSIS (sequence-dependent) ─────────")
+    print("\n  ── BUFFER ANALYSIS (sequence-dependent) ─────────")
     print(f"  GC peak buffer  : {buffer_stats['peak_slots']:.3f} slots "
           f"(Station {buffer_stats['peak_station']})")
     print(f"  GC total slots  : {buffer_stats['total_slots']:.3f}")
@@ -236,7 +236,7 @@ def run_goal_chasing(scenario_name, order_size,
         print(f"  Buffer saving   : {savings:.1f}%  (goal chasing vs naive batch)")
 
     # ── Save results ──────────────────────────────────────────────────────────
-    seq_results_dir = os.path.join(base_dir, "results_sequencing")
+    seq_results_dir = os.path.join(base_dir, "results", "sequencing")
     os.makedirs(seq_results_dir, exist_ok=True)
 
     # Sequence-DEPENDENT per-station buffer (the meaningful metric).
@@ -286,7 +286,7 @@ if __name__ == "__main__":
         part1_instance = "medium",
         part1_method   = "solver",
     )
-    print(f"\nSmoke test complete.")
+    print("\nSmoke test complete.")
     print(f"  Total overload : {result['total_overload_sec']}s")
     print(f"  Feasible       : {result['feasible']}")
     print(f"  Runtime        : {result['runtime_ms']:.2f}ms")

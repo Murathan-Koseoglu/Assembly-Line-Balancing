@@ -2,8 +2,7 @@
 run_stochastic_analysis.py
 ==========================
 
-Stochastic processing-time robustness analysis for the current
-assembly_line_balancing_FLEXIBLE project.
+Stochastic processing-time robustness analysis for the fixed 14-station line.
 
 Purpose
 -------
@@ -49,15 +48,15 @@ Output
 
 Run
 ---
-    python run_stochastic_analysis.py
+    python experiments/run_stochastic_analysis.py
 
 Optional examples
 -----------------
-    python run_stochastic_analysis.py --replications 1000
-    python run_stochastic_analysis.py --cases balanced:100 imbalanced:100 stressed:100
+    python experiments/run_stochastic_analysis.py --replications 1000
+    python experiments/run_stochastic_analysis.py --cases balanced:100 imbalanced:100 stressed:100
 
-Academic wording
-----------------------
+Interpretation
+--------------
 This is a robustness simulation, not a proof of stochastic optimality. If the
 original Part II solver status was Time Limit, the evaluated selected sequence
 is a feasible incumbent or heuristic fallback, not a proven optimum.
@@ -89,11 +88,11 @@ DEFAULT_REPLICATIONS = 2000
 DEFAULT_CASES = [("balanced", 200), ("imbalanced", 200), ("stressed", 200)]
 DEFAULT_CV_BY_EQUIPMENT = {"A": 0.10, "B": 0.12, "C": 0.20}
 
-SCRIPT_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = Path(__file__).resolve().parents[1]  # repository root
 DATA_DIR = SCRIPT_DIR / "data"
 ORDERS_DIR = DATA_DIR / "orders"
 RESULTS_DIR = SCRIPT_DIR / "results"
-SEQ_RESULTS_DIR = SCRIPT_DIR / "results_sequencing"
+SEQ_RESULTS_DIR = RESULTS_DIR / "sequencing"
 FIG_DIR = SCRIPT_DIR / "figures"
 
 
@@ -588,7 +587,7 @@ def main() -> None:
     print("=" * 78)
     print(f"  Project root: {SCRIPT_DIR}")
     print(f"  Fixed line: medium solver line, stations={context['workstations_used']}, CT={context['cycle_time']} seconds")
-    print(f"  Distribution: lognormal")
+    print("  Distribution: lognormal")
     print(f"  CV by equipment: {DEFAULT_CV_BY_EQUIPMENT}")
     print(f"  Replications: {args.replications}")
     print(f"  Seed: {args.seed}")
@@ -650,7 +649,7 @@ def main() -> None:
     print(f"  {csv_path}")
     print(f"  {chart_path}")
     print()
-    print("Academic conclusion:")
+    print("Conclusion:")
     print("  Stochastic task-time variation increases upper-tail buffer risk.")
     print("  Sequencing should therefore be evaluated by mean and p95 buffer pressure, not only by deterministic peak values.")
 

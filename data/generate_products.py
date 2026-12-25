@@ -9,9 +9,8 @@ What this file does (two jobs):
       tasks at an A-station take 30 % longer than the Standard board.
 
   JOB 2 — Patch every instance_*.json with weighted durations
-      For Part I (long-term line design) the professor said "you just aggregate
-      it, you just combine it all".  Thomopoulos (1967) formalises this: replace
-      each task's single-product duration with the demand-weighted average across
+      Part I (long-term line design) aggregates the product mix following
+      Thomopoulos (1967): replace each task's single-product duration with the demand-weighted average across
       all product types.
 
       For each task i:
@@ -71,7 +70,7 @@ PRODUCT_CATALOG = [
     ("PCB-OEM", "Custom OEM",           (1.00, 1.20),   (1.00, 1.20),   (1.00, 1.20)),
 ]
 
-# Long-term demand share: 10 % each (balanced baseline — professor's "aggregate" assumption)
+# Long-term demand share: 10 % each (balanced baseline)
 DEMAND_FRACTION_LONGTERM = 0.10
 
 
@@ -203,7 +202,7 @@ def generate_products(instance_names=None):
     """
     Generate products.json and patch all benchmark instance JSONs.
 
-    This is called by run_engine.py immediately after generate_instances so that
+    This is called by run_line_balancing.py immediately after generate_instances so that
     the Part I MILP and RPW heuristic automatically receive weighted durations.
 
     Parameters
@@ -282,7 +281,7 @@ def generate_products(instance_names=None):
 
 if __name__ == "__main__":
     # Standalone use: generate instances first if they do not exist yet,
-    # then patch them.  Normally run_engine.py orchestrates this order.
+    # then patch them.  Normally run_line_balancing.py orchestrates this order.
     import sys
     script_dir = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, script_dir)

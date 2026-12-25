@@ -6,6 +6,7 @@ __pycache__/
 venv/
 env/
 .ipynb_checkpoints/
+.pytest_cache/
 
 # Editors and OS files
 .vscode/
@@ -14,6 +15,6 @@ env/
 Thumbs.db
 
 # Solver logs written by the long-running experiments
-logs_8h/
+logs_extended_runtime/
 logs_warm_start/
 *.log

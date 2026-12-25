@@ -6,8 +6,7 @@ import networkx as nx
 import numpy as np
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Visualizer for Assembly Line Balancing Project
-# Produces 6 charts required by the project
+# Charts 1-10: Part I line balancing and Part II sequencing
 # ─────────────────────────────────────────────────────────────────────────────
 
 # Color scheme
@@ -316,10 +315,9 @@ def plot_solution_quality():
     for i, (s, h) in enumerate(zip(solver_stations, heuristic_stations)):
         gap = (h - s) / s * 100
         color = "#27AE60" if gap <= 0 else "#E74C3C"
-        sign  = "+" if gap > 0 else ""
-        ax.text(i, max(s, h) + 1.2,
+        ax.text(i, max(s, h) + 2.6,
                 f"RPW +{gap:.1f}%" if gap > 0 else "RPW same",
-                ha="center", fontsize=9,
+                ha="center", fontsize=10,
                 color=color, fontweight="bold")
 
     ax.set_xticks(x)
@@ -328,13 +326,12 @@ def plot_solution_quality():
     ax.set_title("Solution Quality: MILP Solver vs RPW Heuristic",
                  fontsize=13, fontweight="bold")
     ax.legend(fontsize=11)
-    ax.set_ylim(0, max(max(solver_stations), max(heuristic_stations)) + 4)
-    plt.tight_layout()
+    ax.set_ylim(0, max(max(solver_stations), max(heuristic_stations)) + 6)
+    plt.tight_layout(rect=(0, 0.05, 1, 1))
 
-    plt.figtext(0.5, 0.01,
+    plt.figtext(0.5, 0.015,
                 "Small/medium: proven optimal (MIP gap = 0%). "
-                "Large/xlarge: feasible time-limit incumbents, not proven optima. "
-                "See Part I result table for MIP gaps.",
+                "Large/xlarge: feasible time-limit incumbents, not proven optima.",
                 ha="center", fontsize=8, style="italic", color="#555555")
     out = os.path.join(figures_dir, "chart5_solution_quality.png")
     plt.savefig(out, dpi=150, bbox_inches="tight")
@@ -440,7 +437,7 @@ def plot_sequence_strip(scenario_name="imbalanced", order_size=30,
     _, results_dir, figures_dir = get_paths("medium")
     base_dir    = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     data_dir    = os.path.join(base_dir, "data")
-    seq_res_dir = os.path.join(base_dir, "results_sequencing")
+    seq_res_dir = os.path.join(base_dir, "results", "sequencing")
     orders_dir  = os.path.join(data_dir, "orders")
 
     h_path  = os.path.join(seq_res_dir,
@@ -449,10 +446,10 @@ def plot_sequence_strip(scenario_name="imbalanced", order_size=30,
                            f"orders_{scenario_name}_{order_size}.json")
 
     if not os.path.exists(h_path):
-        print(f"  No file: {h_path}  — run run_engine_sequencing.py first")
+        print(f"  No file: {h_path}  — run run_sequencing.py first")
         return
     if not os.path.exists(ob_path):
-        print(f"  No file: {ob_path}  — run run_engine_sequencing.py first")
+        print(f"  No file: {ob_path}  — run run_sequencing.py first")
         return
 
     h_data = load_json(h_path)
@@ -536,7 +533,7 @@ def plot_overload_by_station(order_size=30, method="heuristic"):
     """
     _, _, figures_dir = get_paths("medium")
     base_dir    = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    seq_res_dir = os.path.join(base_dir, "results_sequencing")
+    seq_res_dir = os.path.join(base_dir, "results", "sequencing")
     os.makedirs(figures_dir, exist_ok=True)
 
     scenarios = ["balanced", "imbalanced", "stressed"]
@@ -556,7 +553,7 @@ def plot_overload_by_station(order_size=30, method="heuristic"):
 
     if not all_data:
         print("  No result files found for Chart 8.  "
-              "Run run_engine_sequencing.py first.")
+              "Run run_sequencing.py first.")
         return
 
     # Collect all station IDs from all loaded results
@@ -642,7 +639,7 @@ def plot_mmsp_comparison():
     """
     _, _, figures_dir = get_paths("medium")
     base_dir    = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    seq_res_dir = os.path.join(base_dir, "results_sequencing")
+    seq_res_dir = os.path.join(base_dir, "results", "sequencing")
     os.makedirs(figures_dir, exist_ok=True)
 
     scenarios = ["balanced", "imbalanced", "stressed"]
@@ -700,7 +697,7 @@ def plot_mmsp_comparison():
 
     if not labels:
         print("  No complete result pairs found for Chart 9.  "
-              "Run run_engine_sequencing.py with RUN_MILP=True first.")
+              "Run run_sequencing.py with RUN_MILP=True first.")
         return
 
     n  = len(labels)
@@ -736,17 +733,9 @@ def plot_mmsp_comparison():
     ax1.set_title("Peak Buffer: Naive Batch vs Goal Chasing vs Selected Solution\n"
                   "(lower is better  |  * = MILP hit time limit  |  F = GC fallback selected)",
                   fontsize=11, fontweight="bold")
-    ax1.legend(fontsize=10)
+    ax1.legend(fontsize=10, loc="upper left")
+    ax1.set_ylim(0, max(naive_peaks) * 1.12)
 
-    ax1.text(0.5, 0.97,
-             "When MILP=Optimal: MILP ≤ min(GC, Naive) guaranteed.\n"
-             "GC ≤ Naive: empirical, not guaranteed.\n"
-             "When MILP=Time Limit: ranking is empirical (see *).\n"
-             "Peak buffer is SEQUENCE-DEPENDENT (unlike total overload).",
-             ha="center", va="top", transform=ax1.transAxes,
-             fontsize=8, color="#444444",
-             bbox=dict(facecolor="lightyellow", edgecolor="#CCCCCC",
-                       boxstyle="round,pad=0.3"))
 
     # ── Right panel: Runtime comparison (log scale) ────────────────────────
     ax2.bar(x - w / 2, milp_runtime, w,
@@ -761,12 +750,13 @@ def plot_mmsp_comparison():
     ax2.set_xticklabels(labels, fontsize=8, rotation=45, ha="right")
     ax2.set_ylabel("Runtime (seconds, log scale)", fontsize=11)
     ax2.set_title("Runtime: Buffer MILP vs Goal Chasing\n"
-                  "(Goal Chasing: < 1ms;  MILP: seconds–minutes)",
+                  "(Goal Chasing: milliseconds;  MILP: seconds to the 120 s limit)",
                   fontsize=11, fontweight="bold")
-    ax2.legend(fontsize=10)
+    ax2.set_ylim(5e-5, 5e3)
+    ax2.legend(fontsize=10, loc="upper right", ncol=2)
 
     plt.suptitle(
-        "Chart 9 — Part II: Peak Buffer Minimisation — Three-Way Method Comparison",
+        "Mixed-Model Sequencing: Peak Buffer and Runtime by Method",
         fontsize=13, fontweight="bold"
     )
     plt.tight_layout()
@@ -788,8 +778,7 @@ def plot_buffer_dynamics(scenario_name="imbalanced", order_size=30,
 
     Shows B[k_peak, n] at the bottleneck station for both the goal-chasing
     sequence and the naive batch sequence side-by-side.  The fill-and-drain
-    pattern is the direct answer to the professor's question:
-      'You have to allow the buffer to fill and to empty again.'
+    pattern shows why order matters: a buffer must be able to empty again.
 
     Goal chasing interleaves heavy and light boards so the buffer drains
     after every peak.  Naive batching keeps heavy boards consecutive so
@@ -798,7 +787,7 @@ def plot_buffer_dynamics(scenario_name="imbalanced", order_size=30,
     base_dir    = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     data_dir    = os.path.join(base_dir, "data")
     results_dir = os.path.join(base_dir, "results")
-    seq_dir     = os.path.join(base_dir, "results_sequencing")
+    seq_dir     = os.path.join(base_dir, "results", "sequencing")
     _, _, figures_dir = get_paths(part1_instance)
 
     # ── Load data ─────────────────────────────────────────────────────────────
@@ -839,7 +828,7 @@ def plot_buffer_dynamics(scenario_name="imbalanced", order_size=30,
 
     gc_file = os.path.join(seq_dir, f"mmsp_heuristic_{scenario_name}_{order_size}.json")
     if not os.path.exists(gc_file):
-        print(f"  WARNING: {gc_file} not found — run run_engine_sequencing.py first.")
+        print(f"  WARNING: {gc_file} not found — run run_sequencing.py first.")
         return
     gc_result = load_json(gc_file)
     gc_seq = gc_result["sequence"]
@@ -953,7 +942,7 @@ if __name__ == "__main__":
 
     print("\nChart 8a: Sequence-invariant station demand pressure — 10 orders")
     plot_overload_by_station(10, method="heuristic")
-    
+
     print("\nChart 8b: Sequence-invariant station demand pressure — 30 orders")
     plot_overload_by_station(30, method="heuristic")
 

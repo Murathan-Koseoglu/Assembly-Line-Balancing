@@ -3,15 +3,10 @@ generate_order_books.py  —  Weekly order books for Part II (Mixed-Model Sequen
 
 Generates 12 JSON files:  3 demand-mix scenarios  ×  4 order-book sizes.
 
-This directly implements the professor's feedback:
-  "You might have no demand at all for type 1 and 2, but 30 % in just product
-   type C and 10, 10, 10, 10, 10 the rest of them.  And then how do you
-   actually bring these into production?"
-
 Three scenarios:
   balanced    —  10 % per product, matching the long-term Part I assumption.
   imbalanced  —  PCB-AER 30 %, 7 products 10 %, PCB-STD and PCB-CMP 0 %.
-                 Mirrors the professor's "30 % in just one type" example.
+                 One product surges while two others drop out completely.
   stressed    —  PCB-MAR 50 % (heaviest product), 50 % spread over 9 others.
                  Worst-case scenario for station overload.
 
@@ -43,7 +38,7 @@ PRODUCT_CODES = [
 # Scenario 1 — Balanced week: mirrors the Part I long-term assumption
 BALANCED_FRACTIONS = {code: 0.10 for code in PRODUCT_CODES}
 
-# Scenario 2 — Imbalanced week: aerospace surge (professor's example)
+# Scenario 2 — Imbalanced week: aerospace surge
 #   PCB-STD and PCB-CMP have zero orders this week.
 #   PCB-AER is 30 %, the remaining 7 active products are 10 % each.
 #   Total: 0.30 + 7 * 0.10 + 2 * 0.00 = 1.00  ✓

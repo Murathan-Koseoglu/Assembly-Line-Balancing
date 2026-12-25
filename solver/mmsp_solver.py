@@ -231,7 +231,7 @@ def solve_mmsp(scenario_name, order_size,
 
     Returns
     -------
-    dict : result summary (also saved to results_sequencing/).
+    dict : result summary (also saved to results/sequencing/).
     """
     print(f"\n{'='*60}")
     print(f"  MMSP MILP — {scenario_name.upper()} / {order_size} orders")
@@ -286,7 +286,7 @@ def solve_mmsp(scenario_name, order_size,
     print(f"  Time limit      : {time_limit_seconds}s")
 
     # Print the t[k,p] matrix for the first 3 stations (for transparency)
-    print(f"\n  Station-product loads t[k,p] [seconds] — first 3 stations:")
+    print("\n  Station-product loads t[k,p] [seconds] — first 3 stations:")
     header = "  " + f"{'Stn':>5}  " + "  ".join(f"{p:>8}" for p in product_codes)
     print(header)
     for k in stations[:3]:
@@ -377,7 +377,7 @@ def solve_mmsp(scenario_name, order_size,
     # Without a warm start, CBC may time out on large instances (e.g.
     # balanced/200) while the best incumbent is WORSE than the heuristic.
     # Feeding the GC sequence gives CBC a known feasible incumbent early.
-    # Academic reporting note: the raw CBC incumbent can still be worse than
+    # Reporting note: the raw CBC incumbent can still be worse than
     # Goal Chasing after a time limit, so the selected-output fallback below
     # protects the reported solution while preserving raw MILP values.
     # ──────────────────────────────────────────────────────────────────────────
@@ -427,7 +427,7 @@ def solve_mmsp(scenario_name, order_size,
         warmStart=bool(gc_sequence),
     )
 
-    print(f"\n  Solving...")
+    print("\n  Solving...")
     start_time = time.time()
     model.solve(solver)
     runtime    = time.time() - start_time
@@ -441,15 +441,13 @@ def solve_mmsp(scenario_name, order_size,
 
     # ── Safe MIP-gap / best-bound reporting ───────────────────────────────────
     #
-    # Academic rule for this project:
+    # Reporting rule:
     #   • If CBC proves Optimal: gap = 0.0 and best_bound = objective value.
     #   • If CBC stops at Time Limit: do NOT report 0.0% gap unless a reliable
     #     lower bound is available.  In this PuLP/CBC setup, the reliable LP
     #     relaxation bound is not exposed consistently after a time limit, so
     #     gap and best_bound are reported as None/null with an explanatory note.
     #
-    # This fixes the previous reporting problem where Time Limit JSON files
-    # showed mip_gap_percent = 0.0 even though optimality was not proven.
     # ──────────────────────────────────────────────────────────────────────────
     mip_gap_percent = None
     mip_gap_note    = None
@@ -595,7 +593,7 @@ def solve_mmsp(scenario_name, order_size,
         if mip_gap_note:
             gap_display += f" — {mip_gap_note}"
 
-    print(f"\n  -- RESULTS --")
+    print("\n  -- RESULTS --")
     print(f"  CBC status      : {status}")
     print(f"  Final status    : {final_status}")
     print(f"  Selected method : {selected_method}")
@@ -623,7 +621,7 @@ def solve_mmsp(scenario_name, order_size,
         print(f"  First 10 pos    : {sequence[:10]}")
 
     # ── Save results ──────────────────────────────────────────────────────────
-    seq_results_dir = os.path.join(base_dir, "results_sequencing")
+    seq_results_dir = os.path.join(base_dir, "results", "sequencing")
     os.makedirs(seq_results_dir, exist_ok=True)
 
     results = {
@@ -714,7 +712,7 @@ if __name__ == "__main__":
         part1_method="solver",
         time_limit_seconds=60,
     )
-    print(f"\nSmoke test complete.")
+    print("\nSmoke test complete.")
     print(f"  Status         : {result['status']}")
     print(f"  Peak buffer    : {result['peak_buffer_sec']}s  ({result['peak_buffer_slots']} slots)")
     print(f"  Runtime        : {result['runtime_seconds']:.2f}s")
