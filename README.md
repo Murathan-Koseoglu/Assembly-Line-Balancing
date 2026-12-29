@@ -99,5 +99,6 @@ tests/        Feasibility and consistency checks
 
 ## Context
 
-Academic case study in Operations Research and Industrial Engineering, completed by a group of five.
+Academic project for the course *Operations Research* in Industrial Engineering at Hochschule Bielefeld (HSBI),
+summer semester 2026, completed by a group of five.
 Released under the [MIT License](LICENSE).
