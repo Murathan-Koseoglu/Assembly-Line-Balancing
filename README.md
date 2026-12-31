@@ -1,9 +1,5 @@
 # Assembly Line Balancing and Mixed-Model Sequencing
 
-[![tests](https://github.com/Murathan-Koseoglu/Assembly-Line-Balancing/actions/workflows/tests.yml/badge.svg)](https://github.com/Murathan-Koseoglu/Assembly-Line-Balancing/actions/workflows/tests.yml)
-![Python](https://img.shields.io/badge/python-3.10%20%7C%203.12-blue)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-
 How many workstations does a PCB assembly line need, and in which order should 10 product
 variants run through it? This project answers both questions with mixed-integer programming,
 compares the results with fast heuristics, and stress-tests them with Monte Carlo simulation.
